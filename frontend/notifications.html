@@ -1,0 +1,467 @@
+{% comment %}notifications view must pass student in context{% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notifications – CampusConnect</title>
+  <script>if(localStorage.getItem('cc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/theme.css">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── same :root as feed.html ── */
+:root {
+  --bg: #FDF8F2;
+  --white: #FFFCF8;
+  --border: #EDE8F5;
+  --text: #1A1628;
+  --text-mid: #4A4560;
+  --text-light: #8B87A8;
+  --muted: #8B87A8;
+  --light: #F5F0FF;
+  --indigo: #3D3A8C;
+  --indigo-light: #6C68C5;
+  --indigo-bg: #F0EFFE;
+  --indigo-border: #C5C2EE;
+  --peach: #FF8C69;
+  --peach-light: #FFB49A;
+  --coral: #FF6B6B;
+  --mint: #4ECDC4;
+  --gold: #F7B731;
+  --orange: #FF9F43;
+  --green: #2F9E44;
+  --green-bg: #EBFBEE;
+  --green-border: #8CE99A;
+  --red: #FF6B6B;
+  --red-bg: #FFF0F0;
+  --red-border: #FFBBBB;
+  --shadow-sm: 0 2px 8px rgba(61,58,140,0.07);
+  --shadow: 0 4px 20px rgba(61,58,140,0.10);
+  --shadow-lg: 0 12px 40px rgba(61,58,140,0.18);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* same ambient blobs as feed.html */
+body::before, body::after {
+  content: ''; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+}
+body::before {
+  width: 600px; height: 600px; top: -180px; right: -180px;
+  background: radial-gradient(circle, rgba(255,140,105,0.13), transparent 70%);
+}
+body::after {
+  width: 700px; height: 700px; bottom: -200px; left: -200px;
+  background: radial-gradient(circle, rgba(61,58,140,0.10), transparent 70%);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #C5C2EE; border-radius: 4px; }
+
+/* ── ANIMATIONS (identical to feed.html) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(20px) translateX(-50%); }
+  to   { opacity:1; transform:translateY(0) translateX(-50%); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BUTTONS (same as feed.html) ── */
+.btn-sm { padding: 7px 13px; font-size: 12px; font-weight: 600; border-radius: 9px; border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+.btn-ghost { background: transparent; color: var(--text-mid); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+.btn-outline { background: transparent; color: var(--indigo); border: 1.5px solid var(--indigo-border); }
+.btn-outline:hover { border-color: var(--indigo); background: var(--indigo-bg); }
+.btn-indigo { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; box-shadow: 0 3px 10px rgba(61,58,140,0.25); }
+.btn-indigo:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(61,58,140,0.4); }
+
+/* ── NAVBAR (identical to feed.html) ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+  background: rgba(253,248,242,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 32px;
+  box-shadow: 0 1px 16px rgba(61,58,140,0.08);
+}
+.nav-logo { font-size: 18px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.nav-logo svg { color: var(--peach); }
+.nav-logo span { color: var(--peach); }
+.nav-tabs { display: flex; gap: 2px; }
+.nav-tab {
+  padding: 7px 14px; border-radius: 8px; border: none; background: transparent;
+  font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-light);
+  transition: all 0.2s; font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.nav-tab svg { width: 14px; height: 14px; flex-shrink: 0; }
+.nav-tab:hover { color: var(--indigo); background: var(--indigo-bg); }
+.nav-tab.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; box-shadow: 0 3px 10px rgba(61,58,140,0.30); }
+.nav-tab.active svg { color: #fff; }
+.nav-user { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--text); }
+.nav-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--peach), var(--peach-light));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; box-shadow: 0 2px 8px rgba(255,140,105,0.4);
+}
+
+/* ── PAGE LAYOUT ── */
+.page-main {
+  max-width: 720px; margin: 0 auto;
+  padding: 88px 24px 56px;
+  position: relative; z-index: 1;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 22px; flex-wrap: wrap; gap: 10px;
+  animation: fadeUp 0.4s ease both;
+}
+.page-title {
+  font-size: 24px; font-weight: 800; letter-spacing: -0.03em;
+  color: var(--text); display: flex; align-items: center; gap: 9px;
+}
+.page-title svg { color: var(--peach); width: 24px; height: 24px; }
+.page-sub { font-size: 14px; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-top: 4px; }
+
+/* ── FILTER TABS (same style as feed filter bar) ── */
+.filter-tabs {
+  display: flex; gap: 5px; margin-bottom: 18px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 4px;
+  animation: fadeUp 0.4s ease 0.05s both;
+  flex-wrap: wrap;
+}
+.filter-tab {
+  flex: 1; padding: 7px 10px; border-radius: 8px; border: none;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; background: transparent;
+  color: var(--muted); transition: all 0.2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap;
+}
+.filter-tab svg { width: 12px; height: 12px; flex-shrink: 0; }
+.filter-tab:hover { color: var(--indigo); background: var(--indigo-bg); }
+.filter-tab.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; box-shadow: 0 2px 8px rgba(61,58,140,0.25);
+}
+
+/* ── NOTIF CARD (same card style as .feed-post) ── */
+.notif-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; padding: 18px 20px; margin-bottom: 12px;
+  display: flex; gap: 14px; align-items: flex-start;
+  text-decoration: none; color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s;
+  animation: fadeUp 0.4s ease both;
+  position: relative; overflow: hidden;
+}
+.notif-card:nth-child(1) { animation-delay: 0.08s; }
+.notif-card:nth-child(2) { animation-delay: 0.14s; }
+.notif-card:nth-child(3) { animation-delay: 0.20s; }
+.notif-card:nth-child(n+4) { animation-delay: 0.24s; }
+.notif-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--indigo-border); }
+
+/* unread = indigo-tinted background, same as post liked state */
+.notif-card.unread {
+  background: var(--indigo-bg);
+  border-color: var(--indigo-border);
+}
+.notif-card.unread::before {
+  content: ''; position: absolute; top: 0; left: 0; bottom: 0;
+  width: 3px; background: linear-gradient(180deg, var(--indigo), var(--indigo-light));
+  border-radius: 18px 0 0 18px;
+}
+
+/* ── NOTIF ICON (same avatar style as post-avatar) ── */
+.notif-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: #fff; font-size: 17px; font-weight: 800;
+}
+.notif-icon.type-note      { background: linear-gradient(135deg, #667eea, #764ba2); }
+.notif-icon.type-club_post { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.notif-icon.type-message   { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.notif-icon.type-follow    { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.notif-icon.type-default   { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); }
+.notif-icon svg { width: 20px; height: 20px; }
+
+.notif-body { flex: 1; min-width: 0; }
+.notif-message {
+  font-size: 14px; font-weight: 700; line-height: 1.6;
+  margin-bottom: 5px; word-wrap: break-word; color: var(--text);
+}
+.notif-time {
+  font-size: 12px; color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  display: flex; align-items: center; gap: 4px;
+}
+.notif-time svg { width: 11px; height: 11px; }
+
+/* unread dot — same coral as notif-badge on feed */
+.unread-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--coral); flex-shrink: 0; margin-top: 5px;
+}
+
+/* ── ADMIN REPLY BOX (indigo accent, same as indigo-bg pattern) ── */
+.admin-reply-box {
+  background: var(--indigo-bg); border: 1px solid var(--indigo-border);
+  border-left: 3px solid var(--indigo);
+  border-radius: 0 10px 10px 0; padding: 10px 14px; margin-top: 10px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; line-height: 1.6; color: var(--text-mid);
+}
+.admin-reply-label {
+  font-size: 10px; font-weight: 700; color: var(--indigo);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 5px; display: flex; align-items: center; gap: 4px;
+}
+.admin-reply-label svg { width: 10px; height: 10px; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 56px 22px;
+  color: var(--muted); font-family: 'DM Sans', sans-serif;
+  animation: fadeUp 0.4s ease both;
+}
+.empty-icon {
+  font-size: 40px; margin-bottom: 12px; opacity: 0.5;
+}
+.empty-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.empty-sub { font-size: 14px; color: var(--muted); }
+
+/* ── TOAST (identical to feed.html) ── */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; padding: 12px 26px; border-radius: 28px;
+  font-size: 14px; font-weight: 600; z-index: 999;
+  display: none; white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(61,58,140,0.4);
+}
+#toast.show { display: block; animation: slideUp 0.2s ease; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  #navbar { padding: 0 16px; }
+  .nav-tabs { display: none; }
+  .page-main { padding: 80px 16px 40px; }
+  .filter-tabs { gap: 3px; }
+  .filter-tab { font-size: 11px; padding: 6px 8px; }
+}
+  </style>
+</head>
+<body>
+<div id="student-data" data-id="{{ student_id }}" style="display:none"></div>
+
+  <!-- ── NAVBAR (identical structure to feed.html) ── -->
+  <header id="navbar">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      campus<span>connect</span>
+    </div>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="/feed/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Feed
+      </a>
+      <a class="nav-tab" href="/notes-page/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Notes
+      </a>
+      <a class="nav-tab" href="/help/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Peer Help
+      </a>
+      <a class="nav-tab" href="/clubs-page/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clubs
+      </a>
+      <a class="nav-tab" href="/students-page/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Suggestions
+      </a>
+      <a class="nav-tab" href="/messages-page/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Messages
+      </a>
+    </nav>
+    <div class="nav-user">
+      <a href="/profile/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;">
+        <div class="nav-avatar">{{ student.avatar }}</div>
+        <span>{{ student.name|truncatewords:1 }}</span>
+      </a>
+      <button
+        onclick="toggleTheme()"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        style="background:none;border:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:7px;"
+      >
+        <span class="theme-icon-sun" style="font-size:14px;">☀️</span>
+        <span class="theme-icon-moon" style="font-size:14px;">🌙</span>
+        <div class="theme-toggle-track"></div>
+      </button>
+      <a class="btn-sm btn-ghost" href="/logout/" style="font-size:12px;">Logout</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </h1>
+        <p class="page-sub">All your updates in one place</p>
+      </div>
+      <button class="btn-sm btn-outline" onclick="markAllRead()" style="margin-top:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Mark all read
+      </button>
+    </div>
+
+    <!-- Filter Tabs — same style as feed filter bar -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterNotifs('all', this)">🗂 All</button>
+      <button class="filter-tab" onclick="filterNotifs('follow', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Follows
+      </button>
+      <button class="filter-tab" onclick="filterNotifs('note', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Notes
+      </button>
+      <button class="filter-tab" onclick="filterNotifs('message', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Messages
+      </button>
+      <button class="filter-tab" onclick="filterNotifs('club_post', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clubs
+      </button>
+    </div>
+
+    <div id="notif-list"></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const STUDENT_ID = parseInt(document.getElementById('student-data').dataset.id);
+    let allNotifs = [];
+    let complaints = [];
+
+    const typeIconsSVG = {
+      note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      club_post: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      message: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+      follow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`
+    };
+
+    async function loadNotifications() {
+      try {
+        const [nr, cr] = await Promise.all([
+          fetch(`/notifications/?student_id=${STUDENT_ID}`),
+          fetch(`/complaints/?student_id=${STUDENT_ID}`)
+        ]);
+        const nd = await nr.json();
+        const cd = await cr.json();
+        allNotifs  = nd.notifications || [];
+        complaints = cd.complaints    || [];
+        renderNotifs(allNotifs);
+        fetch('/notifications/read/', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({student_id:STUDENT_ID}) });
+      } catch(e) { console.error(e); }
+    }
+
+    function getComplaintReply(message) {
+      const c = complaints.find(c => message.includes(c.issue));
+      return c && c.admin_reply ? c : null;
+    }
+
+    function renderNotifs(list) {
+      const el = document.getElementById('notif-list');
+      if (!list.length) {
+        el.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <div class="empty-title">No notifications yet</div>
+            <p class="empty-sub">When something happens — new notes, messages, follows — you'll see it here.</p>
+          </div>`;
+        return;
+      }
+      el.innerHTML = list.map(n => {
+        const typeClass = ['note','club_post','message','follow'].includes(n.type) ? n.type : 'default';
+        const complaint = getComplaintReply(n.message);
+        const replyBox  = complaint ? `
+          <div class="admin-reply-box">
+            <div class="admin-reply-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Admin Reply
+            </div>
+            ${complaint.admin_reply}
+          </div>` : '';
+        return `
+          <a href="${n.link}" class="notif-card ${n.is_read ? '' : 'unread'}">
+            <div class="notif-icon type-${typeClass}">${typeIconsSVG[n.type] || typeIconsSVG.default}</div>
+            <div class="notif-body">
+              <div class="notif-message">${n.message}</div>
+              <div class="notif-time">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${n.time}
+              </div>
+              ${replyBox}
+            </div>
+            ${!n.is_read ? '<div class="unread-dot"></div>' : ''}
+          </a>`;
+      }).join('');
+    }
+
+    function filterNotifs(type, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderNotifs(type === 'all' ? allNotifs : allNotifs.filter(n => n.type === type));
+    }
+
+    async function markAllRead() {
+      await fetch('/notifications/read/', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({student_id:STUDENT_ID}) });
+      allNotifs = allNotifs.map(n => ({...n, is_read:true}));
+      renderNotifs(allNotifs);
+      showToast('All marked as read ✅');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    loadNotifications();
+
+    const path = window.location.pathname;
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      const href = tab.getAttribute('href');
+      if (href && path.startsWith(href) && href !== '/') tab.classList.add('active');
+    });
+  </script>
+  <script>window.__CC_AVATAR__ = "{{ student.avatar }}";</script>
+  <script src="/static/chatbot.js?v=2"></script>
+  <script src="/static/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel – CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/theme.css">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FDF8F2;
+  --white: #FFFCF8;
+  --border: #EDE8F5;
+  --text: #1A1628;
+  --text-mid: #4A4560;
+  --text-light: #8B87A8;
+  --muted: #8B87A8;
+  --light: #F5F0FF;
+  --indigo: #3D3A8C;
+  --indigo-light: #6C68C5;
+  --indigo-bg: #F0EFFE;
+  --indigo-border: #C5C2EE;
+  --peach: #FF8C69;
+  --peach-light: #FFB49A;
+  --coral: #FF6B6B;
+  --mint: #4ECDC4;
+  --gold: #F7B731;
+  --orange: #FF9F43;
+  --green: #2F9E44;
+  --green-bg: #EBFBEE;
+  --green-border: #8CE99A;
+  --red: #FF6B6B;
+  --red-bg: #FFF0F0;
+  --red-border: #FFBBBB;
+  --amber: #E67700;
+  --amber-bg: #FFF9DB;
+  --amber-border: #FFE066;
+  --shadow-sm: 0 2px 8px rgba(61,58,140,0.07);
+  --shadow: 0 4px 20px rgba(61,58,140,0.10);
+  --shadow-lg: 0 12px 40px rgba(61,58,140,0.18);
+  --transition: all 0.2s ease;
+}
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before, body::after {
+  content: ''; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+}
+body::before {
+  width: 600px; height: 600px; top: -180px; right: -180px;
+  background: radial-gradient(circle, rgba(255,140,105,0.13), transparent 70%);
+}
+body::after {
+  width: 700px; height: 700px; bottom: -200px; left: -200px;
+  background: radial-gradient(circle, rgba(61,58,140,0.10), transparent 70%);
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #C5C2EE; border-radius: 4px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+  background: rgba(253,248,242,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 32px;
+  box-shadow: 0 1px 16px rgba(61,58,140,0.08);
+}
+.nav-logo {
+  font-size: 18px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap;
+  color: var(--text); display: flex; align-items: center; gap: 8px;
+}
+.nav-logo svg { color: var(--peach); }
+.nav-logo span { color: var(--peach); }
+.admin-badge {
+  display: inline-block;
+  background-color: #7c3aed; /* violet */
+  color: #f97316; font-size: 10px; font-weight: 700; padding: 2px 9px;
+  border-radius: 20px; margin-left: 6px; letter-spacing: 0.05em; vertical-align: middle;
+  box-shadow: 0 2px 8px rgba(255,159,67,0.35);
+}
+.nav-tabs { display: flex; gap: 2px; }
+.nav-tab {
+  padding: 7px 14px; border-radius: 8px; border: none; background: transparent;
+  font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-light);
+  transition: all 0.2s; font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.nav-tab svg { width: 14px; height: 14px; flex-shrink: 0; }
+.nav-tab:hover { color: var(--indigo); background: var(--indigo-bg); }
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; box-shadow: 0 3px 10px rgba(61,58,140,0.30);
+}
+.nav-tab.active svg { color: #fff; }
+.nav-user {
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; color: var(--text);
+}
+.nav-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), var(--peach-light));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; box-shadow: 0 2px 8px rgba(255,159,67,0.4);
+}
+
+/* ── BUTTONS ── */
+.btn-sm {
+  padding: 7px 13px; font-size: 12px; font-weight: 600; border-radius: 9px;
+  border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+}
+.btn-ghost {
+  background: transparent; color: var(--text-mid); border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+.btn-announce {
+  background: linear-gradient(135deg, var(--orange), var(--peach));
+  color: #fff; border: none; box-shadow: 0 3px 10px rgba(255,159,67,0.35);
+}
+.btn-announce:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255,159,67,0.45); }
+
+/* ── PAGE ── */
+.page-main { width: 100%; padding: 84px 32px 48px; position: relative; z-index: 1; }
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+.page-title {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.03em;
+  display: flex; align-items: center; gap: 9px;
+}
+.page-title svg { width: 24px; height: 24px; color: var(--indigo); }
+.page-sub { font-size: 14px; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-top: 4px; }
+
+/* ── STAT CARDS ── */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+.stat-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+  padding: 22px; display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-sm); transition: var(--transition);
+  animation: fadeUp 0.4s ease both;
+}
+.stat-card:nth-child(1) { animation-delay: 0s; }
+.stat-card:nth-child(2) { animation-delay: 0.08s; }
+.stat-card:nth-child(3) { animation-delay: 0.16s; }
+.stat-card:nth-child(4) { animation-delay: 0.22s; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.stat-icon svg { width: 24px; height: 24px; }
+.stat-icon.blue   { background: var(--indigo-bg); color: var(--indigo); }
+.stat-icon.orange { background: #FFF3E0; color: var(--orange); }
+.stat-icon.red    { background: var(--red-bg); color: var(--red); }
+.stat-icon.green  { background: var(--green-bg); color: var(--green); }
+.stat-num { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+.stat-label { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-top: 2px; }
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.25s ease; }
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+}
+.section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+
+/* ── TABLE ── */
+.table-wrap {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden; margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+table { width: 100%; border-collapse: collapse; }
+thead { background: var(--indigo-bg); }
+th {
+  padding: 13px 18px; text-align: left; font-size: 11px; font-weight: 700;
+  color: var(--indigo); text-transform: uppercase; letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--indigo-border);
+}
+td {
+  padding: 15px 18px; font-size: 14px;
+  border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--indigo-bg); }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px;
+  border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; font-family: 'DM Sans', sans-serif;
+}
+.badge svg { width: 11px; height: 11px; }
+.badge-pending   { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge-reviewing { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+.badge-resolved  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.badge-student   { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+.badge-senior    { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge-admin     { background: #FFF3E0; color: var(--orange); border: 1px solid #FFD8A8; }
+
+/* ── INNER BUTTONS ── */
+.btn {
+  padding: 10px 18px; border-radius: 11px; border: none; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: var(--transition); font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn svg { width: 14px; height: 14px; }
+.btn-sm2 {
+  padding: 7px 13px; font-size: 12px; font-weight: 600; border-radius: 9px; border: none;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: var(--transition); display: inline-flex; align-items: center; gap: 5px;
+}
+.btn-sm2 svg { width: 13px; height: 13px; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; box-shadow: 0 4px 14px rgba(61,58,140,0.30);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(61,58,140,0.40); }
+.btn-danger {
+  background: var(--red-bg); color: var(--red); border: 1.5px solid var(--red-border);
+}
+.btn-danger:hover { background: var(--red); color: #fff; }
+.btn-outline2 {
+  background: transparent; color: var(--text-mid); border: 1.5px solid var(--border);
+}
+.btn-outline2:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+
+/* ── INPUTS ── */
+.input {
+  width: 100%; padding: 11px 15px; background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 11px; font-size: 14px; color: var(--text);
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s; margin-bottom: 11px;
+  outline: none; display: block;
+}
+.input:focus { border-color: var(--indigo-light); background: var(--white); box-shadow: 0 0 0 3px rgba(108,104,197,0.12); }
+.input::placeholder { color: #C4BDE8; }
+textarea.input { resize: none; }
+select.input { cursor: pointer; }
+.input-label {
+  font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.07em; margin-bottom: 6px; display: block;
+}
+
+/* ── SEARCH BAR ── */
+.search-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 200px; padding: 10px 15px;
+  border: 1.5px solid var(--border); border-radius: 11px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--white); outline: none; color: var(--text); transition: all 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+.search-input:focus { border-color: var(--indigo-light); box-shadow: 0 0 0 3px rgba(108,104,197,0.12); }
+.search-input::placeholder { color: #C4BDE8; }
+.filter-sel {
+  padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 11px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif; background: var(--white);
+  outline: none; cursor: pointer; box-shadow: var(--shadow-sm); color: var(--text);
+}
+.filter-sel:focus { border-color: var(--indigo-light); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(26,22,40,0.5); backdrop-filter: blur(6px);
+  z-index: 200; align-items: center; justify-content: center; padding: 28px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: 22px; width: 100%; max-width: 520px;
+  max-height: 87vh; overflow-y: auto; position: relative;
+  box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease;
+  padding: 30px; border: 1px solid var(--border);
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--indigo-bg); border: none; border-radius: 50%;
+  width: 30px; height: 30px; font-size: 18px; cursor: pointer;
+  color: var(--indigo); display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--indigo); color: #fff; }
+.modal-title {
+  font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+  margin-bottom: 17px; color: var(--text); display: flex; align-items: center; gap: 9px;
+}
+.modal-title svg { color: var(--indigo); width: 22px; height: 22px; }
+.detail-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.detail-label {
+  font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.07em; min-width: 100px; padding-top: 2px;
+}
+.detail-value { font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text); flex: 1; line-height: 1.5; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 44px 20px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.empty-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--indigo-bg); border: 1px solid var(--indigo-border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px; color: var(--indigo);
+}
+.empty-icon svg { width: 24px; height: 24px; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; padding: 12px 26px; border-radius: 28px;
+  font-size: 14px; font-weight: 600; z-index: 999;
+  display: none; white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(61,58,140,0.4);
+}
+#toast.show { display: block; animation: slideUp 0.2s ease; }
+
+@media (max-width: 900px) { .stats-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { #navbar { padding: 0 16px; } .nav-tabs { display: none; } .page-main { padding: 80px 16px 40px; } }
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      campus<span>connect</span> <span class="admin-badge">ADMIN</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('dashboard', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-tab" onclick="showSection('complaints', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Complaints
+        <span id="pending-badge" style="background:var(--coral);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;">0</span>
+      </button>
+      <button class="nav-tab" onclick="showSection('students', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Students
+      </button>
+      <button class="nav-tab" onclick="showSection('notes', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Notes
+      </button>
+      <button class="nav-tab" onclick="showSection('clubs', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clubs
+      </button>
+      <button class="nav-tab" onclick="showSection('analytics', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics
+      </button>
+    </nav>
+    <div class="nav-user">
+      <div class="nav-avatar">A</div>
+      <span>Admin</span>
+      <button class="btn-sm btn-announce" onclick="openModal('announcement-modal')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 12l7 3 3 7 10-19z"/></svg>
+        Announce
+      </button>
+      <button
+  onclick="toggleTheme()"
+  class="theme-toggle"
+  aria-label="Toggle dark mode"
+  style="background:none;border:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:7px;"
+>
+  <span class="theme-icon-sun" style="font-size:14px;">☀️</span>
+  <span class="theme-icon-moon" style="font-size:14px;">🌙</span>
+  <div class="theme-toggle-track"></div>
+</button>
+      <a class="btn-sm btn-ghost" href="/logout/">Logout</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="section active" id="section-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </h1>
+          <p class="page-sub">Overview of CampusConnect</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><div class="stat-num" id="stat-students">—</div><div class="stat-label">Total Students</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div><div class="stat-num" id="stat-complaints">—</div><div class="stat-label">Total Complaints</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="stat-num" id="stat-pending">—</div><div class="stat-label">Pending Complaints</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="stat-num" id="stat-notes">—</div><div class="stat-label">Total Notes</div></div>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Recent Complaints</div>
+        <button class="btn btn-outline2 btn-sm2" onclick="showSection('complaints', document.querySelectorAll('.nav-tab')[1])">View All →</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Category</th><th>Issue</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="recent-complaints-tbody">
+            <tr><td colspan="5"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><p>No complaints yet</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── COMPLAINTS ── -->
+    <div class="section" id="section-complaints">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Complaints
+          </h1>
+          <p class="page-sub">View and manage student complaints</p>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input class="search-input" id="complaint-search" placeholder="Search by student name or issue…" oninput="filterComplaints()"/>
+        <select class="filter-sel" id="complaint-filter" onchange="filterComplaints()">
+          <option value="">All Status</option><option value="pending">Pending</option><option value="reviewing">In Review</option><option value="resolved">Resolved</option>
+        </select>
+        <select class="filter-sel" id="complaint-cat-filter" onchange="filterComplaints()">
+          <option value="">All Categories</option><option value="academic">Academic</option><option value="infrastructure">Infrastructure</option><option value="administrative">Administrative</option><option value="misconduct">Misconduct</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Student</th><th>Category</th><th>Issue</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody id="complaints-tbody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><p>No complaints</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── STUDENTS ── -->
+    <div class="section" id="section-students">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Students
+          </h1>
+          <p class="page-sub">All registered students</p>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input class="search-input" id="student-search" placeholder="Search by name or email…" oninput="filterStudents()"/>
+        <select class="filter-sel" id="student-dept-filter" onchange="filterStudents()">
+          <option value="">All Departments</option><option>CSE</option><option>ECE</option><option>IT</option><option>MECH</option><option>EEE</option><option>CIVIL</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Dept</th><th>Year</th><th>Action</th></tr></thead>
+          <tbody id="students-tbody"><tr><td colspan="5"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>No students</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── NOTES ── -->
+    <div class="section" id="section-notes">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Notes
+          </h1>
+          <p class="page-sub">All uploaded notes</p>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input class="search-input" id="notes-search" placeholder="Search by subject or uploader…" oninput="filterNotes()"/>
+        <select class="filter-sel" id="notes-dept-filter" onchange="filterNotes()">
+          <option value="">All Departments</option><option>CSE</option><option>ECE</option><option>IT</option><option>MECH</option><option>EEE</option><option>CIVIL</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th>Code</th><th>Dept</th><th>Uploaded By</th><th>Pages</th><th>Likes</th><th>Action</th></tr></thead>
+          <tbody id="notes-tbody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><p>No notes</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── CLUBS ── -->
+    <div class="section" id="section-clubs">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Clubs
+          </h1>
+          <p class="page-sub">Manage all clubs</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddClubModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Club
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Club</th><th>Category</th><th>Lead</th><th>Members</th><th>Action</th></tr></thead>
+          <tbody id="clubs-tbody"><tr><td colspan="5"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>No clubs</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── ANALYTICS ── -->
+    <div class="section" id="section-analytics">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Analytics
+          </h1>
+          <p class="page-sub">Campus insights and activity</p>
+        </div>
+      </div>
+      <div class="section-title" style="margin-bottom:16px">Students by Department</div>
+      <div id="dept-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:32px;"></div>
+      <div class="section-title" style="margin-bottom:16px">Club Activity</div>
+      <div class="table-wrap" style="margin-bottom:32px">
+        <table>
+          <thead><tr><th>Club</th><th>Category</th><th>Members</th><th>Activity</th></tr></thead>
+          <tbody id="club-activity-tbody"><tr><td colspan="4"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>Loading...</p></div></td></tr></tbody>
+        </table>
+      </div>
+      <div class="section-title" style="margin-bottom:16px">Announcement History</div>
+      <div id="ann-history-list"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 12l7 3 3 7 10-19z"/></svg></div><p>No announcements sent yet.</p></div></div>
+      <div class="section-title" style="margin-bottom:16px;margin-top:32px">🗑️ Deleted Items</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap" id="deleted-filter-btns">
+        <button class="btn-sm2 btn-outline2" onclick="filterDeleted('all')" id="del-btn-all" style="background:var(--indigo-bg);color:var(--indigo);border-color:var(--indigo-border)">All</button>
+        <button class="btn-sm2 btn-outline2" onclick="filterDeleted('student')" id="del-btn-student">Students</button>
+        <button class="btn-sm2 btn-outline2" onclick="filterDeleted('note')"    id="del-btn-note">Notes</button>
+        <button class="btn-sm2 btn-outline2" onclick="filterDeleted('club')"    id="del-btn-club">Clubs</button>
+      </div>
+      <div id="deleted-items-list">
+        <div class="empty-state">
+          <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div>
+          <p>No deleted items yet.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ANNOUNCEMENT MODAL -->
+  <div class="modal-overlay" id="announcement-modal">
+    <div class="modal-box" style="max-width:540px">
+      <button class="modal-close" onclick="closeModal('announcement-modal')">×</button>
+      <h2 class="modal-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 12l7 3 3 7 10-19z"/></svg>
+        Make Announcement
+      </h2>
+      <p style="color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;margin-bottom:18px;">This will notify ALL students instantly.</p>
+      <label class="input-label">Category</label>
+      <select class="input" id="ann-category" onchange="updateAnnTemplate()">
+        <option value="">— Select Category —</option>
+        <optgroup label="Academic"><option value="academic">Exam Schedule Published</option><option value="academic">Results Declared</option><option value="academic">Attendance Shortage Warning</option><option value="academic">Assignment Deadline Reminder</option></optgroup>
+        <optgroup label="Infrastructure"><option value="infrastructure">WiFi Maintenance Downtime</option><option value="infrastructure">Lab Closed / Reopening</option><option value="infrastructure">Canteen Notice</option><option value="infrastructure">Library New Arrivals</option></optgroup>
+        <optgroup label="Campus Events"><option value="event">Fest / Cultural Event</option><option value="event">Sports Day / Tournament</option><option value="event">Guest Lecture / Seminar</option><option value="event">Hackathon / Coding Contest</option></optgroup>
+        <optgroup label="Administrative"><option value="administrative">Fee Payment Deadline</option><option value="administrative">Document Submission Reminder</option><option value="administrative">Holiday Announcement</option><option value="administrative">Scholarship Applications Open</option></optgroup>
+        <optgroup label="Urgent"><option value="urgent">Emergency Notice</option><option value="urgent">Class Cancellation</option><option value="urgent">Campus Closure</option></optgroup>
+      </select>
+      <label class="input-label">Title</label>
+      <input class="input" id="ann-title" type="text" placeholder="e.g. Semester Exam Schedule – May 2026"/>
+      <label class="input-label">Message</label>
+      <textarea class="input" id="ann-message" rows="4" placeholder="Write the full announcement details here…" style="min-height:110px"></textarea>
+      <label class="input-label">Audience</label>
+      <select class="input" id="ann-dept">
+        <option value="all">All Students</option><option value="CSE">CSE Only</option><option value="ECE">ECE Only</option><option value="IT">IT Only</option><option value="MECH">MECH Only</option><option value="EEE">EEE Only</option><option value="CIVIL">CIVIL Only</option>
+      </select>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button class="btn btn-outline2" style="flex:1" onclick="closeModal('announcement-modal')">Cancel</button>
+        <button class="btn btn-primary" style="flex:1;padding:14px;font-size:15px" onclick="submitAnnouncement()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 12l7 3 3 7 10-19z"/></svg>
+          Send to All Students
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLAINT MODAL -->
+  <div class="modal-overlay" id="complaint-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('complaint-modal')">×</button>
+      <h2 class="modal-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Complaint Details
+      </h2>
+      <div id="complaint-detail-content"></div>
+      <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:20px;">
+        <label class="input-label">Update Status</label>
+        <select class="input" id="complaint-status-select"><option value="pending">Pending</option><option value="reviewing">In Review</option><option value="resolved">Resolved</option></select>
+        <label class="input-label">Admin Reply (optional)</label>
+        <textarea class="input" id="complaint-reply-input" placeholder="Write a reply to the student…"></textarea>
+        <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px" onclick="updateComplaint()">Save Changes →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CLUB MODAL -->
+  <div class="modal-overlay" id="add-club-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('add-club-modal')">×</button>
+      <h2 class="modal-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Add New Club
+      </h2>
+      <label class="input-label">Club Name</label>
+      <input class="input" id="club-name" type="text" placeholder="e.g. Photography Club"/>
+      <label class="input-label">Emoji</label>
+      <input class="input" id="club-emoji" type="text" placeholder="e.g. 📸" maxlength="4"/>
+      <label class="input-label">Category</label>
+      <select class="input" id="club-category"><option>Technical</option><option>Literary</option><option>Cultural</option><option>Sports</option><option>Social</option></select>
+      <label class="input-label">Description</label>
+      <textarea class="input" id="club-desc" placeholder="What is this club about?"></textarea>
+      <label class="input-label">Lead / Coordinator</label>
+      <input class="input" id="club-lead" type="text" placeholder="e.g. Prof. Sharma"/>
+      <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px" onclick="submitAddClub()">Create Club →</button>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-box" style="max-width:420px;text-align:center">
+      <button class="modal-close" onclick="closeModal('delete-modal')">×</button>
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--red-bg);border:2px solid var(--red-border);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--red);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h2 class="modal-title" id="delete-modal-title" style="justify-content:center">Confirm Delete</h2>
+      <p style="color:var(--muted);font-family:'DM Sans',sans-serif;font-size:15px;margin-bottom:24px" id="delete-modal-msg">Are you sure? This cannot be undone.</p>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline2" style="flex:1" onclick="closeModal('delete-modal')">Cancel</button>
+        <button class="btn btn-danger" style="flex:1" id="delete-confirm-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUB DETAIL MODAL -->
+  <div class="modal-overlay" id="club-detail-modal">
+    <div class="modal-box" style="max-width:580px">
+      <button class="modal-close" onclick="closeModal('club-detail-modal')">×</button>
+      <div id="club-detail-content"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    let allComplaints = [], allStudents = [], allNotes = [], allClubs = [];
+    let currentComplaint = null;
+
+    const catLabels = {
+      academic:'Academic', infrastructure:'Infrastructure',
+      administrative:'Administrative', misconduct:'Misconduct'
+    };
+    const catIconsSVG = {
+      academic:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      infrastructure:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
+      administrative:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+      misconduct:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+    };
+
+    let clubMessages = JSON.parse(localStorage.getItem('cc_club_messages') || '{}');
+
+    async function openClubDetail(id) {
+      const club = allClubs.find(c => c.id === id);
+      if (!club) return;
+      let members = [];
+      try { const res = await fetch(`/clubs/${id}/members/`); const data = await res.json(); members = data.members || []; } catch(e) { members = []; }
+      const msgs = clubMessages[id] || [];
+      document.getElementById('club-detail-content').innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">
+          <div style="width:56px;height:56px;border-radius:16px;background:var(--indigo-bg);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;border:1px solid var(--indigo-border)">${club.emoji||'🎭'}</div>
+          <div>
+            <div style="font-size:22px;font-weight:800;letter-spacing:-0.03em">${club.name}</div>
+            <div style="font-size:13px;color:var(--muted);font-family:'DM Sans',sans-serif;margin-top:2px">${club.category||'—'} · Lead: ${club.lead||'—'} · ${club.member_count||0} members</div>
+          </div>
+        </div>
+        ${club.desc ? `<div style="font-family:'DM Sans',sans-serif;font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;background:var(--light);border-radius:11px;padding:12px 14px">${club.desc}</div>` : ''}
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">Members (${members.length})</div>
+        <div style="max-height:160px;overflow-y:auto;margin-bottom:22px;border:1px solid var(--border);border-radius:11px;background:var(--white)">
+          ${members.length ? members.map(m => `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)"><div style="width:32px;height:32px;border-radius:50%;background:var(--indigo-bg);color:var(--indigo);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--indigo-border)">${(m.name||'?')[0].toUpperCase()}</div><div><div style="font-size:14px;font-weight:600">${m.name}</div><div style="font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif">${m.dept||''} ${m.year ? '· '+m.year : ''}</div></div></div>`).join('') : '<div style="text-align:center;padding:28px;color:var(--muted);font-family:\'DM Sans\',sans-serif;font-size:14px">No members yet</div>'}
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">Admin Messages</div>
+        <div id="club-msg-list-${id}" style="max-height:180px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px">
+          ${msgs.length ? msgs.map(m => `<div style="background:var(--indigo-bg);border-radius:12px 12px 4px 12px;padding:10px 14px;align-self:flex-end;max-width:85%"><div style="font-size:14px;color:var(--indigo);font-family:'DM Sans',sans-serif;line-height:1.5">${m.text}</div><div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right">${m.time}</div></div>`).join('') : '<div style="text-align:center;padding:18px;color:var(--muted);font-family:\'DM Sans\',sans-serif;font-size:13px">No messages sent yet</div>'}
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <textarea class="input" id="club-msg-input-${id}" placeholder="Write a message to this club…" style="margin-bottom:0;flex:1;min-height:60px;resize:none"></textarea>
+          <button class="btn btn-primary" style="padding:12px 18px;flex-shrink:0" onclick="sendClubMessage(${id})">Send →</button>
+        </div>`;
+      openModal('club-detail-modal');
+    }
+
+    async function sendClubMessage(clubId) {
+      const input = document.getElementById(`club-msg-input-${clubId}`);
+      const text  = input.value.trim();
+      if (!text) { showToast('Message cannot be empty!'); return; }
+      const time = new Date().toLocaleString('en-IN', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+      try { await fetch(`/campus-admin/clubs/${clubId}/message/`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})}); } catch(e) {}
+      if (!clubMessages[clubId]) clubMessages[clubId] = [];
+      clubMessages[clubId].push({text, time});
+      localStorage.setItem('cc_club_messages', JSON.stringify(clubMessages));
+      const list = document.getElementById(`club-msg-list-${clubId}`);
+      list.innerHTML = clubMessages[clubId].map(m => `<div style="background:var(--indigo-bg);border-radius:12px 12px 4px 12px;padding:10px 14px;align-self:flex-end;max-width:85%"><div style="font-size:14px;color:var(--indigo);font-family:'DM Sans',sans-serif;line-height:1.5">${m.text}</div><div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right">${m.time}</div></div>`).join('');
+      list.scrollTop = list.scrollHeight;
+      input.value = '';
+      showToast('Message sent');
+    }
+
+    function showSection(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('section-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'complaints') loadComplaints();
+      if (name === 'students')   loadStudents();
+      if (name === 'notes')      loadNotes();
+      if (name === 'clubs')      loadClubs();
+      if (name === 'analytics')  loadAnalytics();
+    }
+
+    async function loadDashboard() {
+      try {
+        const [sr, nr, cr] = await Promise.all([fetch('/students/'), fetch('/notes/'), fetch('/campus-admin/complaints/')]);
+        const sd = await sr.json(); const nd = await nr.json(); const cd = await cr.json();
+        const students   = (sd.students || []).filter(s => s.role !== 'Admin');
+        const complaints = cd.complaints || [];
+        const pending    = complaints.filter(c => c.status === 'pending').length;
+        document.getElementById('stat-students').textContent   = students.length;
+        document.getElementById('stat-complaints').textContent = complaints.length;
+        document.getElementById('stat-pending').textContent    = pending;
+        document.getElementById('stat-notes').textContent      = (nd.notes || []).length;
+        document.getElementById('pending-badge').textContent   = pending;
+        const recent = complaints.slice(0, 5);
+        document.getElementById('recent-complaints-tbody').innerHTML = recent.length
+          ? recent.map(c => `<tr>
+              <td><strong>${c.student_name}</strong></td>
+              <td style="font-family:'DM Sans',sans-serif;font-size:13px;display:flex;align-items:center;gap:5px">${catIconsSVG[c.category]||''} ${catLabels[c.category]||c.category}</td>
+              <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'DM Sans',sans-serif">${c.issue}</td>
+              <td><span class="badge badge-${c.status}">${c.status==='reviewing'?'In Review':c.status}</span></td>
+              <td style="color:var(--muted);font-size:13px;font-family:'DM Sans',sans-serif">${c.date}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="5"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><p>No complaints yet</p></div></td></tr>';
+      } catch(e) { console.error('loadDashboard:', e); }
+    }
+
+    async function loadComplaints() {
+      try { const res = await fetch('/campus-admin/complaints/'); const data = await res.json(); allComplaints = data.complaints || []; renderComplaints(allComplaints); } catch(e) { console.error(e); }
+    }
+
+    function renderComplaints(list) {
+      const tbody = document.getElementById('complaints-tbody');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><p>No complaints found</p></div></td></tr>'; return; }
+      tbody.innerHTML = list.map(c => `<tr>
+        <td style="color:var(--muted);font-size:13px">#${c.id}</td>
+        <td><strong>${c.student_name}</strong><br><span style="font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif">${c.dept}</span></td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px"><span style="display:inline-flex;align-items:center;gap:4px">${catIconsSVG[c.category]||''} ${catLabels[c.category]||c.category}</span></td>
+        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'DM Sans',sans-serif">${c.issue}</td>
+        <td><span class="badge badge-${c.status}">${c.status==='reviewing'?'In Review':c.status}</span></td>
+        <td style="color:var(--muted);font-size:13px;font-family:'DM Sans',sans-serif">${c.date}</td>
+        <td><button class="btn-sm2 btn-outline2" onclick="openComplaintDetail(${c.id})">View →</button></td>
+      </tr>`).join('');
+    }
+
+    function filterComplaints() {
+      const q   = document.getElementById('complaint-search').value.toLowerCase();
+      const st  = document.getElementById('complaint-filter').value;
+      const cat = document.getElementById('complaint-cat-filter').value;
+      renderComplaints(allComplaints.filter(c => (!q||c.student_name.toLowerCase().includes(q)||c.issue.toLowerCase().includes(q))&&(!st||c.status===st)&&(!cat||c.category===cat)));
+    }
+
+    function openComplaintDetail(id) {
+      const c = allComplaints.find(x => x.id === id);
+      if (!c) return;
+      currentComplaint = c;
+      document.getElementById('complaint-detail-content').innerHTML = `
+        <div class="detail-row"><span class="detail-label">Student</span><span class="detail-value"><strong>${c.student_name}</strong> · ${c.dept} · ${c.year}</span></div>
+        <div class="detail-row"><span class="detail-label">Category</span><span class="detail-value" style="display:flex;align-items:center;gap:5px">${catIconsSVG[c.category]||''} ${catLabels[c.category]||c.category}</span></div>
+        <div class="detail-row"><span class="detail-label">Issue</span><span class="detail-value"><strong>${c.issue}</strong></span></div>
+        <div class="detail-row"><span class="detail-label">Description</span><span class="detail-value">${c.description}</span></div>
+        <div class="detail-row"><span class="detail-label">Date</span><span class="detail-value">${c.date}</span></div>
+        ${c.admin_reply?`<div class="detail-row"><span class="detail-label">Your Reply</span><span class="detail-value" style="color:var(--indigo)">${c.admin_reply}</span></div>`:''}`;
+      document.getElementById('complaint-status-select').value = c.status;
+      document.getElementById('complaint-reply-input').value   = c.admin_reply || '';
+      openModal('complaint-modal');
+    }
+
+    async function updateComplaint() {
+      if (!currentComplaint) return;
+      const status = document.getElementById('complaint-status-select').value;
+      const reply  = document.getElementById('complaint-reply-input').value.trim();
+      try {
+        const res = await fetch(`/campus-admin/complaints/${currentComplaint.id}/update/`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,admin_reply:reply})});
+        const data = await res.json();
+        if (data.success) { showToast('Complaint updated'); closeModal('complaint-modal'); loadComplaints(); loadDashboard(); }
+      } catch(e) { showToast('Update failed'); }
+    }
+
+    async function loadStudents() {
+      try { const res = await fetch('/students/'); const data = await res.json(); allStudents = (data.students||[]).filter(s=>s.role!=='Admin'); renderStudents(allStudents); } catch(e) { console.error(e); }
+    }
+
+    function renderStudents(list) {
+      const tbody = document.getElementById('students-tbody');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>No students</p></div></td></tr>'; return; }
+      tbody.innerHTML = list.map(s => `<tr>
+        <td><div style="display:flex;align-items:center;gap:11px"><div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--indigo-light));color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(61,58,140,0.3)">${s.avatar}</div><strong>${s.name}</strong></div></td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted)">${s.email||'—'}</td>
+        <td style="font-family:'DM Sans',sans-serif">${s.dept}</td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px">${s.year}</td>
+        <td><button class="btn-sm2 btn-danger" onclick="confirmDelete('student',${s.id},'${s.name}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          Delete
+        </button></td>
+      </tr>`).join('');
+    }
+
+    function filterStudents() {
+      const q = document.getElementById('student-search').value.toLowerCase();
+      const dept = document.getElementById('student-dept-filter').value;
+      renderStudents(allStudents.filter(s=>(!q||s.name.toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q))&&(!dept||s.dept===dept)));
+    }
+
+    async function loadNotes() {
+      try { const res = await fetch('/notes/'); const data = await res.json(); allNotes = data.notes||[]; renderNotes(allNotes); } catch(e) { console.error(e); }
+    }
+
+    function renderNotes(list) {
+      const tbody = document.getElementById('notes-tbody');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><p>No notes</p></div></td></tr>'; return; }
+      tbody.innerHTML = list.map(n => `<tr>
+        <td><strong>${n.subject}</strong></td>
+        <td style="font-family:'DM Sans',sans-serif;color:var(--muted);font-size:13px">${n.code}</td>
+        <td style="font-family:'DM Sans',sans-serif">${n.dept}</td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px">${n.by?n.by.name:'—'}</td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted)">${n.pages||0}</td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted)">${n.likes||0}</td>
+        <td style="display:flex;gap:6px;align-items:center">
+          ${n.file_url?`<a class="btn-sm2 btn-outline2" href="${n.file_url}" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>View</a>`:''}
+          <button class="btn-sm2 btn-danger" onclick="confirmDelete('note',${n.id},'${n.subject}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Delete</button>
+        </td>
+      </tr>`).join('');
+    }
+
+    function filterNotes() {
+      const q = document.getElementById('notes-search').value.toLowerCase();
+      const dept = document.getElementById('notes-dept-filter').value;
+      renderNotes(allNotes.filter(n=>(!q||n.subject.toLowerCase().includes(q)||(n.by&&n.by.name.toLowerCase().includes(q)))&&(!dept||n.dept===dept)));
+    }
+
+    async function loadClubs() {
+      try { const res = await fetch('/clubs/'); const data = await res.json(); allClubs = data.clubs||[]; renderClubs(allClubs); } catch(e) { console.error(e); }
+    }
+
+    function renderClubs(list) {
+      const tbody = document.getElementById('clubs-tbody');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>No clubs</p></div></td></tr>'; return; }
+      tbody.innerHTML = list.map(c => `<tr style="cursor:pointer" onclick="openClubDetail(${c.id})">
+        <td><div style="display:flex;align-items:center;gap:11px"><span style="font-size:26px">${c.emoji||'🎭'}</span><strong>${c.name}</strong></div></td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px">${c.category||'—'}</td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted)">${c.lead||'—'}</td>
+        <td style="font-family:'DM Sans',sans-serif;font-size:13px">${c.member_count||0} members</td>
+        <td onclick="event.stopPropagation()"><button class="btn-sm2 btn-danger" onclick="confirmDelete('club',${c.id},'${c.name}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Delete</button></td>
+      </tr>`).join('');
+    }
+
+    function openAddClubModal() { openModal('add-club-modal'); }
+
+    async function submitAddClub() {
+      const name=document.getElementById('club-name').value.trim(); const emoji=document.getElementById('club-emoji').value.trim(); const category=document.getElementById('club-category').value; const desc=document.getElementById('club-desc').value.trim(); const lead=document.getElementById('club-lead').value.trim();
+      if (!name) { showToast('Club name is required!'); return; }
+      try {
+        const res = await fetch('/campus-admin/clubs/create/', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,emoji:emoji||'🎭',category,desc,lead})});
+        const data = await res.json();
+        if (data.success) { showToast('Club created'); closeModal('add-club-modal'); ['club-name','club-emoji','club-desc','club-lead'].forEach(id=>document.getElementById(id).value=''); loadClubs(); }
+      } catch(e) { showToast('Error: '+e.message); }
+    }
+
+    function confirmDelete(type, id, name) {
+      document.getElementById('delete-modal-title').textContent = `Delete ${type}?`;
+      document.getElementById('delete-modal-msg').textContent   = `Are you sure you want to delete "${name}"? This cannot be undone.`;
+      document.getElementById('delete-confirm-btn').onclick = () => { doDelete(type, id); closeModal('delete-modal'); };
+      openModal('delete-modal');
+    }
+
+    let deletedItems = JSON.parse(localStorage.getItem('cc_deleted_items') || '[]');
+    let currentDeleteFilter = 'all';
+
+    async function doDelete(type, id) {
+      const urls = {
+        student: `/campus-admin/students/${id}/delete/`,
+        note:    `/notes/${id}/delete/`,
+        club:    `/campus-admin/clubs/${id}/delete/`
+      };
+      try {
+        const res  = await fetch(urls[type], { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({admin:true, student_id:id}) });
+        const data = await res.json();
+        if (data.success) {
+          let item = null;
+          if (type === 'student') item = allStudents.find(s => s.id === id);
+          if (type === 'note')    item = allNotes.find(n => n.id === id);
+          if (type === 'club')    item = allClubs.find(c => c.id === id);
+          if (item) {
+            deletedItems.unshift({
+              type, id,
+              name:    type === 'student' ? item.name    : type === 'note' ? item.subject : item.name,
+              detail:  type === 'student' ? `${item.dept} · ${item.year} · ${item.email||''}`
+                     : type === 'note'    ? `${item.dept} · ${item.code} · by ${item.by?.name||'—'}`
+                     : `${item.category||''} · Lead: ${item.lead||'—'} · ${item.member_count||0} members`,
+              avatar:  type === 'student' ? item.avatar  : type === 'club' ? (item.emoji||'🎭') : '📄',
+              raw:     item,
+              time:    new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+              restored: false
+            });
+            localStorage.setItem('cc_deleted_items', JSON.stringify(deletedItems));
+          }
+          showToast('Deleted');
+          if (type === 'student') loadStudents();
+          if (type === 'note')    loadNotes();
+          if (type === 'club')    loadClubs();
+          loadDashboard();
+          if (document.getElementById('section-analytics').classList.contains('active')) renderDeletedItems();
+        }
+      } catch(e) { showToast('Delete failed'); }
+    }
+
+    function openModal(id)  { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('.modal-overlay').forEach(m => { m.addEventListener('click', e => { if (e.target===m) m.classList.remove('open'); }); });
+
+    function showToast(msg) {
+      const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'),2500);
+    }
+
+    // ── ANNOUNCEMENTS ─────────────────────────────────────────
+    const annTemplates = {
+      'Exam Schedule Published':'The semester exam schedule has been published. Please check the notice board and plan your preparation accordingly.',
+      'Results Declared':'Semester results have been declared. Students can check their results on the portal.',
+      'Attendance Shortage Warning':'Students with attendance below 75% are advised to meet their respective HODs immediately.',
+      'Assignment Deadline Reminder':'This is a reminder that assignment submissions are due. Please submit before the deadline.',
+      'WiFi Maintenance Downtime':'Campus WiFi will be under maintenance. We apologize for the inconvenience.',
+      'Lab Closed / Reopening':'The computer lab will be closed for maintenance. Classes will be rescheduled.',
+      'Canteen Notice':'Important notice regarding canteen timings and menu updates.',
+      'Library New Arrivals':'New books and resources have arrived at the library. Students are encouraged to visit.',
+      'Fest / Cultural Event':'We are excited to announce our upcoming college fest! Stay tuned for more details.',
+      'Sports Day / Tournament':'Annual sports day is scheduled. Students are encouraged to register and participate.',
+      'Guest Lecture / Seminar':'A guest lecture has been organized. Attendance is mandatory for all students.',
+      'Hackathon / Coding Contest':'A hackathon is being organized. Register now and showcase your skills!',
+      'Fee Payment Deadline':'This is a reminder that the fee payment deadline is approaching. Please pay before the due date.',
+      'Document Submission Reminder':'Students are reminded to submit all required documents to the administrative office.',
+      'Holiday Announcement':'Please note that the college will remain closed on the upcoming holiday.',
+      'Scholarship Applications Open':'Applications for scholarships are now open. Eligible students may apply through the portal.',
+      'Emergency Notice':'URGENT: Please read this important emergency notice carefully.',
+      'Class Cancellation':'Classes have been cancelled today. Students are informed to stay updated.',
+      'Campus Closure':'The campus will be closed. All activities stand cancelled until further notice.',
+    };
+
+    function updateAnnTemplate() {
+      const sel = document.getElementById('ann-category');
+      const title = sel.options[sel.selectedIndex].text;
+      document.getElementById('ann-title').value = title;
+      document.getElementById('ann-message').value = annTemplates[title] || '';
+    }
+
+    let announcementHistory = JSON.parse(localStorage.getItem('cc_ann_history') || '[]');
+
+    async function submitAnnouncement() {
+      const category=document.getElementById('ann-category').value; const title=document.getElementById('ann-title').value.trim(); const message=document.getElementById('ann-message').value.trim(); const dept=document.getElementById('ann-dept').value;
+      if (!category) return showToast('Please select a category!');
+      if (!title)    return showToast('Please enter a title!');
+      if (!message)  return showToast('Please write a message!');
+      try {
+        const res  = await fetch('/campus-admin/announce/', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,message,category,dept})});
+        const data = await res.json();
+        if (data.success) {
+          announcementHistory.unshift({title,message,category,dept,count:data.count,time:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});
+          localStorage.setItem('cc_ann_history', JSON.stringify(announcementHistory));
+          showToast(`Announcement sent to ${data.count} student(s)!`);
+          closeModal('announcement-modal');
+          document.getElementById('ann-category').value=''; document.getElementById('ann-title').value=''; document.getElementById('ann-message').value=''; document.getElementById('ann-dept').value='all';
+          loadDashboard();
+        } else { showToast('Failed to send: '+(data.error||'Unknown error')); }
+      } catch(e) { showToast('Error: '+e.message); }
+    }
+
+    async function loadAnalytics() {
+      try {
+        const [sr, cr] = await Promise.all([fetch('/students/'), fetch('/clubs/')]);
+        const sd = await sr.json(); const cd = await cr.json();
+        const students = (sd.students||[]).filter(s=>s.role!=='Admin');
+        const clubs    = cd.clubs||[];
+        const deptMap  = {};
+        students.forEach(s => { deptMap[s.dept]=(deptMap[s.dept]||0)+1; });
+        const deptColors = {CSE:'#3D3A8C',ECE:'#FF9F43',IT:'#2F9E44',MECH:'#FF6B6B',EEE:'#F7B731',CIVIL:'#6C68C5',Admin:'#8B87A8'};
+        const total = students.length||1;
+        document.getElementById('dept-stats-grid').innerHTML = Object.entries(deptMap).map(([dept,count]) => `
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow-sm);transition:transform 0.2s,box-shadow 0.2s;cursor:default" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 40px rgba(61,58,140,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px rgba(61,58,140,0.07)'">
+            <div style="font-size:28px;font-weight:800;color:${deptColors[dept]||'var(--indigo)'}">${count}</div>
+            <div style="font-size:13px;font-weight:700;margin:4px 0;color:var(--text)">${dept}</div>
+            <div style="height:6px;background:var(--indigo-bg);border-radius:99px;margin-top:8px;overflow:hidden"><div style="height:100%;width:${Math.round(count/total*100)}%;background:linear-gradient(90deg,${deptColors[dept]||'var(--indigo)'},${deptColors[dept]||'var(--indigo-light)'}80);border-radius:99px;"></div></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;font-family:'DM Sans',sans-serif">${Math.round(count/total*100)}% of total</div>
+          </div>`).join('');
+        const tbody = document.getElementById('club-activity-tbody');
+        if (!clubs.length) { tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>No clubs yet</p></div></td></tr>'; }
+        else {
+          const sorted = [...clubs].sort((a,b)=>(b.member_count||0)-(a.member_count||0));
+          const maxMembers = sorted[0]?.member_count||1;
+          tbody.innerHTML = sorted.map(c => { const pct=Math.round((c.member_count||0)/maxMembers*100); return `<tr><td><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${c.emoji||'🎭'}</span><strong>${c.name}</strong></div></td><td style="font-family:'DM Sans',sans-serif;font-size:13px">${c.category||'—'}</td><td style="font-family:'DM Sans',sans-serif;font-size:13px"><strong>${c.member_count||0}</strong> members</td><td style="min-width:140px"><div style="height:8px;background:var(--indigo-bg);border-radius:99px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--indigo),var(--indigo-light));border-radius:99px;transition:width 0.6s ease;"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;font-family:'DM Sans',sans-serif">${pct}% activity</div></td></tr>`; }).join('');
+        }
+        renderAnnouncementHistory();
+      } catch(e) { console.error('loadAnalytics:', e); }
+      renderDeletedItems();
+    }
+
+    function renderAnnouncementHistory() {
+      const el = document.getElementById('ann-history-list');
+      if (!announcementHistory.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 12l7 3 3 7 10-19z"/></svg></div><p>No announcements sent yet.</p></div>'; return; }
+      el.innerHTML = announcementHistory.map(a => `
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow-sm)">
+          <div style="width:44px;height:44px;border-radius:13px;background:${a.category==='urgent'?'var(--red-bg)':a.category==='event'?'var(--green-bg)':'#FFF3E0'};display:flex;align-items:center;justify-content:center;flex-shrink:0;color:${a.category==='urgent'?'var(--red)':a.category==='event'?'var(--green)':'var(--orange)'}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${a.category==='urgent'?'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>':a.category==='event'?'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>':'<path d="M22 3L2 12l7 3 3 7 10-19z"/>'}</svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:700;margin-bottom:3px">${a.title}</div>
+            <div style="font-size:13px;color:var(--text-mid);font-family:'DM Sans',sans-serif;line-height:1.5;margin-bottom:6px">${a.message}</div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif">${a.time}</span>
+              <span style="font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif">Sent to: ${a.dept==='all'?'All Students':a.dept+' only'}</span>
+              <span style="background:var(--green-bg);color:var(--green);font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid var(--green-border)">${a.count} notified</span>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function filterDeleted(type) {
+      currentDeleteFilter = type;
+      ['all','student','note','club'].forEach(t => {
+        const btn = document.getElementById('del-btn-' + t);
+        if (t === type) {
+          btn.style.background  = 'var(--indigo-bg)';
+          btn.style.color       = 'var(--indigo)';
+          btn.style.borderColor = 'var(--indigo-border)';
+        } else {
+          btn.style.background  = 'transparent';
+          btn.style.color       = 'var(--text-mid)';
+          btn.style.borderColor = 'var(--border)';
+        }
+      });
+      renderDeletedItems();
+    }
+
+    function renderDeletedItems() {
+      const el = document.getElementById('deleted-items-list');
+      if (!el) return;
+      const typeIcons = {
+        student: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+        note:    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+        club:    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+      };
+      const typeBg    = { student:'var(--indigo-bg)', note:'var(--amber-bg)', club:'var(--green-bg)' };
+      const typeColor = { student:'var(--indigo)',    note:'var(--amber)',    club:'var(--green)'    };
+      const typeBdr   = { student:'var(--indigo-border)', note:'var(--amber-border)', club:'var(--green-border)' };
+      const filtered = currentDeleteFilter === 'all' ? deletedItems : deletedItems.filter(d => d.type === currentDeleteFilter);
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div><p>No deleted ${currentDeleteFilter === 'all' ? 'items' : currentDeleteFilter + 's'} yet.</p></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map((d, i) => `
+        <div style="background:var(--white);border:1px solid ${d.restored ? 'var(--green-border)' : 'var(--border)'};border-radius:18px;padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow-sm);transition:all 0.2s;opacity:${d.restored ? '0.7' : '1'}">
+          <div style="width:46px;height:46px;border-radius:13px;background:${typeBg[d.type]};color:${typeColor[d.type]};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:${d.type==='club'?'24px':'16px'};border:1px solid ${typeBdr[d.type]}">
+            ${d.type === 'club' ? d.avatar : d.type === 'student' ? `<span style="font-weight:800">${d.avatar}</span>` : typeIcons[d.type]}
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+              <span style="font-size:15px;font-weight:700">${d.name}</span>
+              <span style="background:${typeBg[d.type]};color:${typeColor[d.type]};font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em">${d.type}</span>
+              ${d.restored ? `<span style="background:var(--green-bg);color:var(--green);font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;border:1px solid var(--green-border)">✓ Restored</span>` : ''}
+            </div>
+            <div style="font-size:13px;color:var(--muted);font-family:'DM Sans',sans-serif">${d.detail}</div>
+            <div style="font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif;margin-top:4px">Deleted on ${d.time}</div>
+          </div>
+          ${!d.restored ? `
+            <button onclick="restoreItem(${deletedItems.indexOf(d)})"
+              style="padding:9px 18px;border-radius:11px;background:var(--green-bg);color:var(--green);border:1.5px solid var(--green-border);font-size:13px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s"
+              onmouseover="this.style.background='var(--green)';this.style.color='#fff'"
+              onmouseout="this.style.background='var(--green-bg)';this.style.color='var(--green)'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+              Restore
+            </button>` : `<span style="font-size:13px;color:var(--green);font-weight:600">Restored</span>`}
+        </div>`).join('');
+    }
+
+    async function restoreItem(idx) {
+      const d = deletedItems[idx];
+      if (!d || d.restored) return;
+      const restoreUrls = {
+        student: `/campus-admin/students/${d.id}/restore/`,
+        note:    `/notes/${d.id}/restore/`,
+        club:    `/campus-admin/clubs/${d.id}/restore/`
+      };
+      try {
+        const res  = await fetch(restoreUrls[d.type], { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({admin:true}) });
+        const data = await res.json();
+        if (data.success) {
+          deletedItems[idx].restored = true;
+          localStorage.setItem('cc_deleted_items', JSON.stringify(deletedItems));
+          showToast(`${d.name} restored successfully!`);
+          renderDeletedItems();
+          loadDashboard();
+          if (d.type === 'student') loadStudents();
+          if (d.type === 'note')    loadNotes();
+          if (d.type === 'club')    loadClubs();
+        } else {
+          showToast('Restore failed: ' + (data.error || 'Unknown error'));
+        }
+      } catch(e) {
+        showToast('Restore failed. Check your backend.');
+      }
+    }
+
+    function clearOldDeletedItems() {
+      deletedItems = deletedItems.filter(d => d.restored === true);
+      localStorage.setItem('cc_deleted_items', JSON.stringify(deletedItems));
+      renderDeletedItems();
+      showToast('Cleared unrestorable items');
+    }
+
+    loadDashboard();
+  </script>
+  <script src="/static/theme.js"></script>
+</body>
+</html>

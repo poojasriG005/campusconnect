@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/theme.css">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FDF8F2;
+  --white: #FFFCF8;
+  --border: #EDE8F5;
+  --text: #1A1628;
+  --text-mid: #4A4560;
+  --muted: #8B87A8;
+  --light: #F5F0FF;
+  --indigo: #3D3A8C;
+  --indigo-light: #6C68C5;
+  --indigo-bg: #F0EFFE;
+  --indigo-border: #C5C2EE;
+  --peach: #FF8C69;
+  --peach-light: #FFB49A;
+  --coral: #FF6B6B;
+  --orange: #FF9F43;
+  --green: #2F9E44;
+  --green-bg: #EBFBEE;
+  --green-border: #8CE99A;
+  --red: #FF6B6B;
+  --red-bg: #FFF0F0;
+  --red-border: #FFBBBB;
+  --shadow-sm: 0 2px 8px rgba(61,58,140,0.07);
+  --shadow: 0 4px 20px rgba(61,58,140,0.10);
+  --shadow-lg: 0 12px 40px rgba(61,58,140,0.18);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Decorative blobs — same as feed */
+body::before, body::after {
+  content: ''; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+}
+body::before {
+  width: 600px; height: 600px; top: -180px; right: -180px;
+  background: radial-gradient(circle, rgba(255,140,105,0.15), transparent 70%);
+}
+body::after {
+  width: 700px; height: 700px; bottom: -200px; left: -200px;
+  background: radial-gradient(circle, rgba(61,58,140,0.11), transparent 70%);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #C5C2EE; border-radius: 4px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px) translateX(-50%); }
+  to   { opacity: 1; transform: translateY(0)   translateX(-50%); }
+}
+
+/* ── AUTH SCREEN ── */
+#auth-screen {
+  min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; padding: 28px; position: relative; z-index: 1;
+}
+
+.auth-box {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 22px; padding: 42px; width: 100%; max-width: 460px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.45s ease both;
+}
+
+/* ── LOGO ── */
+.logo {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.04em;
+  margin-bottom: 5px; display: flex; align-items: center; gap: 9px;
+  color: var(--text);
+}
+.logo svg { color: var(--peach); }
+.logo span { color: var(--peach); }
+
+.auth-sub {
+  font-size: 14px; color: var(--muted);
+  font-family: 'DM Sans', sans-serif; margin-bottom: 26px;
+}
+
+/* ── TABS ── */
+.auth-tabs { display: flex; gap: 6px; margin-bottom: 22px; }
+.auth-tab {
+  flex: 1; padding: 9px 8px; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; background: transparent; color: var(--muted);
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.auth-tab svg { width: 13px; height: 13px; flex-shrink: 0; }
+.auth-tab:hover { color: var(--indigo); border-color: var(--indigo-border); background: var(--indigo-bg); }
+.auth-tab.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 3px 10px rgba(61,58,140,0.30);
+}
+.auth-tab.admin-tab.active {
+  background: linear-gradient(135deg, var(--orange), var(--peach));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 3px 10px rgba(255,159,67,0.35);
+}
+
+/* ── ADMIN BANNER ── */
+.admin-banner {
+  background: #FFF3E0; border: 1px solid #FFD8A8;
+  border-radius: 11px; padding: 11px 15px; margin-bottom: 16px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; color: #92400E;
+  display: flex; align-items: center; gap: 8px;
+}
+.admin-banner svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--orange); }
+
+/* ── INPUTS ── */
+.input {
+  width: 100%; padding: 11px 15px;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 11px; font-size: 14px; color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; margin-bottom: 11px; outline: none; display: block;
+}
+.input:focus {
+  border-color: var(--indigo-light); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(108,104,197,0.12);
+}
+.input::placeholder { color: #C4BDE8; }
+
+/* ── PRIMARY BUTTON ── */
+.btn-primary {
+  width: 100%; padding: 13px;
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; border: none; border-radius: 11px;
+  font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+  font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 4px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 14px rgba(61,58,140,0.30);
+}
+.btn-primary svg { width: 15px; height: 15px; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(61,58,140,0.40); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-primary.admin-btn {
+  background: linear-gradient(135deg, var(--orange), var(--peach));
+  box-shadow: 0 4px 14px rgba(255,159,67,0.32);
+}
+.btn-primary.admin-btn:hover { box-shadow: 0 6px 20px rgba(255,159,67,0.45); }
+
+/* ── MESSAGES ── */
+.error-msg {
+  font-size: 13px; text-align: center;
+  margin-top: 8px; font-family: 'DM Sans', sans-serif;
+  background: var(--red-bg); border: 1px solid var(--red-border);
+  color: var(--red); border-radius: 9px; padding: 9px 13px;
+  display: none;
+}
+.error-msg.visible { display: block; }
+.success-msg {
+  font-size: 13px; text-align: center;
+  margin-top: 8px; font-family: 'DM Sans', sans-serif;
+  background: var(--green-bg); border: 1px solid var(--green-border);
+  color: var(--green); border-radius: 9px; padding: 9px 13px;
+  display: none;
+}
+.success-msg.visible { display: block; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff; padding: 12px 26px; border-radius: 28px;
+  font-size: 14px; font-weight: 600; z-index: 999;
+  display: none; white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(61,58,140,0.4);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+#toast.show { display: block; animation: slideUp 0.2s ease; }
+  </style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-box">
+
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+      campus<span>connect</span>
+    </div>
+    <p class="auth-sub">Your college. One platform.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="showTab('login')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Log In
+      </button>
+      <button class="auth-tab" id="tab-register" onclick="showTab('register')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Register
+      </button>
+      <button class="auth-tab admin-tab" id="tab-admin" onclick="showTab('admin')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin
+      </button>
+    </div>
+
+    <!-- ── LOGIN ── -->
+    <div id="login-form">
+      <input class="input" id="login-email"    type="email"    placeholder="Your email"  autocomplete="email" />
+      <input class="input" id="login-password" type="password" placeholder="Password"    autocomplete="current-password" />
+      <div id="login-error" class="error-msg"></div>
+      <button class="btn-primary" id="login-btn" onclick="doLogin()">
+        Log In
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+
+    <!-- ── REGISTER ── -->
+    <div id="register-form" style="display:none">
+      <input class="input" id="reg-name"     type="text"     placeholder="Full name"         autocomplete="name" />
+      <input class="input" id="reg-email"    type="email"    placeholder="College email"      autocomplete="email" />
+      <input class="input" id="reg-password" type="password" placeholder="Choose a password"  autocomplete="new-password" />
+      <select class="input" id="reg-dept">
+        <option value="">Select Department</option>
+        <option>CSE</option><option>ECE</option><option>IT</option>
+        <option>MECH</option><option>EEE</option><option>CIVIL</option>
+      </select>
+      <select class="input" id="reg-year">
+        <option value="">Select Year</option>
+        <option>1st Year</option><option>2nd Year</option>
+        <option>3rd Year</option><option>4th Year</option>
+      </select>
+      <input class="input" id="reg-bio" type="text" placeholder="Short bio (optional)" />
+      <div id="reg-error"   class="error-msg"></div>
+      <div id="reg-success" class="success-msg"></div>
+      <button class="btn-primary" id="reg-btn" onclick="doRegister()">
+        Create Account
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+
+    <!-- ── ADMIN ── -->
+    <div id="admin-form" style="display:none">
+      <div class="admin-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        This portal is for authorised campus admins only.
+      </div>
+      <input class="input" id="admin-email"    type="email"    placeholder="Admin email"    autocomplete="email" />
+      <input class="input" id="admin-password" type="password" placeholder="Admin password" autocomplete="current-password" />
+      <div id="admin-error" class="error-msg"></div>
+      <button class="btn-primary admin-btn" id="admin-btn" onclick="doAdminLogin()">
+        Admin Login
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  /* ── Helpers ── */
+  function getCookie(name) {
+    let v = null;
+    document.cookie.split(';').forEach(c => {
+      c = c.trim();
+      if (c.startsWith(name + '=')) v = decodeURIComponent(c.slice(name.length + 1));
+    });
+    return v;
+  }
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+  function clearMsg(id) {
+    const el = document.getElementById(id);
+    el.textContent = '';
+    el.classList.remove('visible');
+  }
+  function showSuccess(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    btn.disabled = loading;
+    btn.style.opacity = loading ? '0.7' : '1';
+  }
+
+  /* ── Tab switching ── */
+  function showTab(tab) {
+    ['login', 'register', 'admin'].forEach(t => {
+      document.getElementById(t + '-form').style.display = t === tab ? '' : 'none';
+      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    });
+  }
+
+  /* ── Login ── */
+  async function doLogin() {
+    clearMsg('login-error');
+    const email = document.getElementById('login-email').value.trim();
+    const pass  = document.getElementById('login-password').value;
+    if (!email || !pass) { showError('login-error', 'Please fill in all fields.'); return; }
+
+    setLoading('login-btn', true);
+    try {
+      const res  = await fetch('/login-api/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+        body: JSON.stringify({ email, password: pass })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        window.location.href = (data.student && data.student.role === 'Admin') ? '/admin-panel/' : '/feed/';
+      } else {
+        showError('login-error', data.error || data.detail || 'Invalid email or password.');
+      }
+    } catch (e) {
+      showError('login-error', 'Network error — please check your connection.');
+    } finally {
+      setLoading('login-btn', false);
+    }
+  }
+
+  /* ── Register ── */
+  async function doRegister() {
+    clearMsg('reg-error');
+    clearMsg('reg-success');
+
+    const name  = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const pass  = document.getElementById('reg-password').value;
+    const dept  = document.getElementById('reg-dept').value;
+    const year  = document.getElementById('reg-year').value;
+    const bio   = document.getElementById('reg-bio').value.trim();
+
+    if (!name)  { showError('reg-error', 'Please enter your full name.');       return; }
+    if (!email) { showError('reg-error', 'Please enter your email.');            return; }
+    if (!pass)  { showError('reg-error', 'Please choose a password.');           return; }
+    if (pass.length < 6) { showError('reg-error', 'Password must be at least 6 characters.'); return; }
+    if (!dept)  { showError('reg-error', 'Please select your department.');      return; }
+    if (!year)  { showError('reg-error', 'Please select your year.');            return; }
+
+    setLoading('reg-btn', true);
+    try {
+      const res = await fetch('/register/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+        body: JSON.stringify({ name, email, password: pass, dept, year, role: 'Student', bio })
+      });
+
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+
+      if (res.ok) {
+        showSuccess('reg-success', '✅ Account created! Redirecting to login…');
+        setTimeout(() => {
+          showTab('login');
+          showToast('Account created! Please log in.');
+        }, 1400);
+      } else {
+        showError('reg-error', data.error || data.detail || `Registration failed (${res.status}). Try a different email.`);
+      }
+    } catch (e) {
+      showError('reg-error', 'Network error — ' + e.message);
+    } finally {
+      setLoading('reg-btn', false);
+    }
+  }
+
+  /* ── Admin Login ── */
+  async function doAdminLogin() {
+    clearMsg('admin-error');
+    const email = document.getElementById('admin-email').value.trim();
+    const pass  = document.getElementById('admin-password').value;
+    if (!email || !pass) { showError('admin-error', 'Please fill in all fields.'); return; }
+
+    setLoading('admin-btn', true);
+    try {
+      const res  = await fetch('/login-api/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+        body: JSON.stringify({ email, password: pass })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        if (data.student && data.student.role === 'Admin') { window.location.href = '/admin-panel/'; }
+        else { showError('admin-error', 'Access denied. This account is not an admin.'); }
+      } else {
+        showError('admin-error', data.error || data.detail || 'Invalid credentials.');
+      }
+    } catch (e) {
+      showError('admin-error', 'Network error — please check your connection.');
+    } finally {
+      setLoading('admin-btn', false);
+    }
+  }
+
+  /* ── Enter key support ── */
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    if (document.getElementById('login-form').style.display    !== 'none') doLogin();
+    else if (document.getElementById('register-form').style.display !== 'none') doRegister();
+    else if (document.getElementById('admin-form').style.display    !== 'none') doAdminLogin();
+  });
+</script>
+<script src="/static/theme.js"></script>
+</body>
+</html>

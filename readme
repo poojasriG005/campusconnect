@@ -1,0 +1,303 @@
+# 🎓 CampusConnect
+
+> **Your college. One platform.**
+
+CampusConnect is a full-stack college social platform built with **Django** (backend) and **vanilla HTML/CSS/JS** (frontend). It connects students through a social feed, peer-to-peer notes sharing, a help & Q&A system, clubs, messaging, and an admin panel — all under one unified, beautifully themed UI.
+
+---
+
+## 📸 Pages Overview
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Login / Register | `/` | Auth screen with Login, Register & Admin tabs |
+| Feed | `/feed/` | Social feed with posts, events, photos & filters |
+| Notes | `/notes-page/` | Upload & download study notes by subject/dept |
+| Peer Help | `/help/` | Ask questions, get answers from peers |
+| Clubs | `/clubs-page/` | Browse & join campus clubs |
+| Student Suggestions | `/students-page/` | Discover & follow other students |
+| Messages | `/messages-page/` | Direct messaging between students |
+| Profile | `/profile/` | View/edit your profile, followers, notes |
+| Notifications | `/notifications-page/` | All your notifications in one place |
+| Admin Panel | `/admin-panel/` | Full admin dashboard (admin-only) |
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication
+- Student **Login**, **Registration**, and **Admin Login** — all on one page with tab switching
+- CSRF-protected API calls
+- Role-based redirect: students → `/feed/`, admins → `/admin-panel/`
+- Enter key support on all forms
+
+### 📰 Social Feed
+- Create **text posts**, **photo posts**, and **events**
+- Filter feed by: All / Posts / Events / Photos
+- Like, comment, share, and delete posts
+- Expired events auto-hidden from feed
+- Static seed posts from senior students visible to all
+- Real-time notification badge with 30s polling
+
+### 📝 Notes Sharing
+- Upload notes with subject, course code, department
+- Download notes uploaded by peers
+- Like/save notes
+- Filter by department and search by subject
+
+### 🙋 Peer Help
+- Post questions to the community
+- Reply and mark answers as helpful
+- Filter by department / subject
+
+### 🎭 Clubs
+- Browse all campus clubs with emoji, category, lead info
+- Join/leave clubs
+- Club-specific posts and messaging
+
+### 👤 Profile
+- View follower/following counts and uploaded notes count
+- Edit bio, department, year
+- See your own posts
+
+### 🔔 Notifications
+- Real-time unread badge in navbar
+- Notification types: notes, club posts, messages, follows
+- Mark all as read
+
+### 🛡️ Admin Panel
+Tabs: **Dashboard · Complaints · Students · Notes · Clubs · Analytics**
+
+- **Dashboard** — Live stats: total students, complaints, pending complaints, total notes; recent complaints table
+- **Complaints** — View, filter, search all complaints; update status (Pending / In Review / Resolved); send admin reply to student
+- **Students** — List all registered students, filter by dept/search, delete accounts
+- **Notes** — View all uploaded notes, filter by dept, delete notes
+- **Clubs** — View all clubs, create new clubs (name, emoji, category, lead, description), delete clubs, view club members, send messages to clubs
+- **Analytics** — Students by department (bar chart), club activity chart, announcement history, deleted items log with restore
+- **Announcements** — Send targeted announcements (by dept or all) with pre-filled templates for 19 categories (academic, infrastructure, events, admin, urgent)
+
+---
+
+## 🗂️ Project Structure
+
+```
+campusconnect/
+│
+├── templates/
+│   ├── index.html              # Login / Register / Admin auth page
+│   ├── feed.html               # Social feed
+│   ├── notes_page.html         # Notes listing & upload
+│   ├── help.html               # Peer help / Q&A
+│   ├── clubs_page.html         # Clubs listing
+│   ├── students_page.html      # Student suggestions
+│   ├── messages_page.html      # DM inbox & chat
+│   ├── profile.html            # Student profile
+│   ├── notifications_page.html # Notifications
+│   └── admin_panel.html        # Admin dashboard
+│
+├── static/
+│   └── chatbot.js              # Floating AI chatbot (injected on all pages)
+│
+├── core/                       # Django app
+│   ├── models.py               # Student, Post, Note, Club, Complaint, Notification, Message
+│   ├── views.py                # All API views
+│   └── urls.py                 # URL routing
+│
+├── campusconnect/
+│   ├── settings.py
+│   └── urls.py
+│
+├── manage.py
+└── requirements.txt
+```
+
+---
+
+## 🔌 API Endpoints
+
+### Auth
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/login-api/` | Login (returns student object + role) |
+| POST | `/register/` | Register new student |
+| GET | `/logout/` | Logout and redirect to `/` |
+
+### Feed / Posts
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/posts/?student_id=` | Fetch all posts |
+| POST | `/posts/create/` | Create post (text/photo/event) |
+| POST | `/posts/<id>/delete/` | Delete a post |
+
+### Notes
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/notes/` | List all notes |
+| POST | `/notes/upload/` | Upload a note |
+| POST | `/notes/<id>/delete/` | Delete a note |
+| POST | `/notes/<id>/restore/` | Restore deleted note (admin) |
+
+### Students
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/students/` | List all students |
+| POST | `/campus-admin/students/<id>/delete/` | Delete student (admin) |
+| POST | `/campus-admin/students/<id>/restore/` | Restore student (admin) |
+
+### Clubs
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/clubs/` | List all clubs |
+| GET | `/clubs/<id>/members/` | Get club members |
+| POST | `/campus-admin/clubs/create/` | Create club (admin) |
+| POST | `/campus-admin/clubs/<id>/delete/` | Delete club (admin) |
+| POST | `/campus-admin/clubs/<id>/restore/` | Restore club (admin) |
+| POST | `/campus-admin/clubs/<id>/message/` | Send message to club (admin) |
+
+### Complaints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/campus-admin/complaints/` | List all complaints (admin) |
+| POST | `/campus-admin/complaints/<id>/update/` | Update complaint status/reply (admin) |
+
+### Notifications
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/notifications/?student_id=` | Get notifications + unread count |
+| POST | `/notifications/read/` | Mark all as read |
+
+### Announcements
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/campus-admin/announce/` | Send announcement to students |
+
+---
+
+## 🎨 Design System
+
+All pages share a single consistent design language:
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--bg` | `#FDF8F2` | Page background (warm cream) |
+| `--white` | `#FFFCF8` | Card backgrounds |
+| `--border` | `#EDE8F5` | Borders, dividers |
+| `--indigo` | `#3D3A8C` | Primary brand color |
+| `--indigo-light` | `#6C68C5` | Gradient end, hover states |
+| `--peach` | `#FF8C69` | Logo accent, avatars |
+| `--peach-light` | `#FFB49A` | Gradient fills |
+| `--muted` | `#8B87A8` | Secondary text, placeholders |
+
+**Fonts:** Plus Jakarta Sans (headings/UI) + DM Sans (body/inputs)
+
+**Animations:** `fadeUp` (cards on load), `slideUp` (modals/toast), staggered delays on feed posts
+
+**Decorative blobs:** Fixed radial gradients — peach top-right, indigo bottom-left — on every page for visual cohesion
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.10+
+- pip
+- Virtualenv (recommended)
+
+### Installation
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/yourusername/campusconnect.git
+cd campusconnect
+
+# 2. Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Apply migrations
+python manage.py makemigrations
+python manage.py migrate
+
+# 5. Create an admin user
+python manage.py createsuperuser
+
+# 6. Run the development server
+python manage.py runserver
+```
+
+Then open **http://127.0.0.1:8000/** in your browser.
+
+---
+
+## 👥 User Roles
+
+| Role | Access |
+|------|--------|
+| **Student** | Feed, Notes, Help, Clubs, Messages, Profile, Notifications |
+| **Senior** | Same as Student + shows ⭐ Senior badge on posts |
+| **Admin** | Full Admin Panel + all student pages |
+
+---
+
+## 📦 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | Django (Python) |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Fonts | Google Fonts (Plus Jakarta Sans, DM Sans) |
+| Auth | Django sessions + CSRF tokens |
+| Storage | Django default (local file storage for notes/images) |
+| Styling | Custom CSS with CSS variables (no framework) |
+
+---
+
+## 🔒 Security
+
+- All POST requests protected with Django **CSRF tokens**
+- Role-based access: admin routes check `student.role === 'Admin'`
+- Passwords handled by Django's built-in auth hashing
+- Student data never exposed in client-side JS beyond what's needed
+
+---
+
+## 📋 Admin Panel Features In Detail
+
+### Announcement Categories (19 templates)
+**Academic:** Exam Schedule, Results, Attendance Warning, Assignment Deadline  
+**Infrastructure:** WiFi Downtime, Lab Notice, Canteen Notice, Library Arrivals  
+**Campus Events:** Fest, Sports Day, Guest Lecture, Hackathon  
+**Administrative:** Fee Deadline, Document Submission, Holiday, Scholarship  
+**Urgent:** Emergency Notice, Class Cancellation, Campus Closure
+
+### Deleted Items Log
+- Tracks all admin deletions (students, notes, clubs) with timestamp
+- Filter by type (All / Students / Notes / Clubs)
+- **Restore** button to undo deletions via backend restore endpoints
+- Persisted in `localStorage` across sessions
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m 'Add your feature'`
+4. Push to the branch: `git push origin feature/your-feature`
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👨‍💻 Author
+
+Built with ❤️ for campus communities.  
+If you found this useful, give it a ⭐ on GitHub!

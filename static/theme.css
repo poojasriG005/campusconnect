@@ -1,0 +1,393 @@
+/* ============================================================
+   theme.css — CampusConnect shared theme
+   Light mode = your original feed.html colors
+   Dark mode  = navy/soft-violet palette
+   Usage:
+     1. Add to every HTML page <head>:
+        <link rel="stylesheet" href="/static/theme.css">
+     2. Add toggle HTML in navbar (see TOGGLE SNIPPET below)
+     3. Add theme.js script at bottom of every HTML page
+   ============================================================ */
+
+/* ── LIGHT THEME (default — matches your existing feed.html) ── */
+:root {
+  --bg:             #FDF8F2;
+  --white:          #FFFCF8;
+  --surface:        #FFFCF8;
+  --surface-2:      #F5F0FF;
+  --border:         #EDE8F5;
+  --border-soft:    #EDE8F5;
+  --text:           #1A1628;
+  --text-mid:       #4A4560;
+  --text-light:     #8B87A8;
+  --muted:          #8B87A8;
+  --light:          #F5F0FF;
+  --indigo:         #3D3A8C;
+  --indigo-light:   #6C68C5;
+  --indigo-bg:      #F0EFFE;
+  --indigo-border:  #C5C2EE;
+  --peach:          #FF8C69;
+  --peach-light:    #FFB49A;
+  --coral:          #FF6B6B;
+  --mint:           #4ECDC4;
+  --gold:           #F7B731;
+  --orange:         #FF9F43;
+  --green:          #2F9E44;
+  --green-bg:       #EBFBEE;
+  --green-border:   #8CE99A;
+  --red:            #FF6B6B;
+  --red-bg:         #FFF0F0;
+  --red-border:     #FFBBBB;
+  --shadow-sm:      0 2px 8px rgba(61,58,140,0.07);
+  --shadow:         0 4px 20px rgba(61,58,140,0.10);
+  --shadow-lg:      0 12px 40px rgba(61,58,140,0.18);
+
+  /* navbar background */
+  --navbar-bg:      rgba(253,248,242,0.92);
+  /* toggle specific */
+  --toggle-track:   #C5C2EE;
+  --toggle-thumb:   #fff;
+  --toggle-active:  #3D3A8C;
+}
+
+/* ── DARK THEME (activates when body has data-theme="dark") ── */
+body[data-theme="dark"] {
+  --bg:             #0E1117;
+  --white:          #161B26;
+  --surface:        #161B26;
+  --surface-2:      #1E2535;
+  --border:         #2A3349;
+  --border-soft:    #222840;
+  --text:           #EEF0F6;
+  --text-mid:       #9BA5C0;
+  --text-light:     #5C6680;
+  --muted:          #5C6680;
+  --light:          #1E2535;
+  --indigo:         #7C6CFF;
+  --indigo-light:   #A89FFF;
+  --indigo-bg:      #1A1730;
+  --indigo-border:  #2E2858;
+  --peach:          #A89FFF;
+  --peach-light:    #C4BEFF;
+  --coral:          #F87171;
+  --mint:           #34D399;
+  --gold:           #FBBF24;
+  --orange:         #F59E0B;
+  --green:          #34D399;
+  --green-bg:       #0A2018;
+  --green-border:   #134030;
+  --red:            #F87171;
+  --red-bg:         #1F0A0A;
+  --red-border:     #3B1212;
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.4);
+  --shadow:         0 4px 20px rgba(0,0,0,0.5);
+  --shadow-lg:      0 12px 40px rgba(0,0,0,0.6);
+
+  --navbar-bg:      rgba(14,17,23,0.88);
+  --toggle-track:   #2E2858;
+  --toggle-thumb:   #A89FFF;
+  --toggle-active:  #7C6CFF;
+}
+
+/* ── BODY BASE ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ── NAVBAR ── */
+#navbar {
+  background: var(--navbar-bg) !important;
+  border-bottom-color: var(--border) !important;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+.theme-toggle-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.theme-toggle-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--toggle-track);
+  border-radius: 11px;
+  transition: background 0.3s ease;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+.theme-toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--toggle-thumb);
+  border-radius: 50%;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+body[data-theme="dark"] .theme-toggle-track {
+  background: var(--toggle-active);
+  border-color: var(--toggle-active);
+}
+body[data-theme="dark"] .theme-toggle-track::after {
+  transform: translateX(18px);
+}
+
+/* Icon inside toggle (sun/moon swap) */
+.theme-icon-sun,
+.theme-icon-moon {
+  font-size: 14px;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+.theme-icon-moon { display: none; }
+body[data-theme="dark"] .theme-icon-sun  { display: none; }
+body[data-theme="dark"] .theme-icon-moon { display: inline; }
+
+/* ── CARDS & SURFACES ── */
+.profile-card,
+.sidebar-card,
+.compose-box,
+.feed-post,
+.modal-box,
+.quick-action-btn {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ── INPUTS ── */
+.input,
+.compose-input,
+.comment-input {
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.input:focus,
+.compose-input:focus,
+.comment-input:focus {
+  border-color: var(--indigo-light) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 0 0 3px rgba(124,108,255,0.15) !important;
+}
+body:not([data-theme="dark"]) .input:focus,
+body:not([data-theme="dark"]) .compose-input:focus,
+body:not([data-theme="dark"]) .comment-input:focus {
+  box-shadow: 0 0 0 3px rgba(108,104,197,0.12) !important;
+}
+
+/* ── BUTTONS ── */
+.btn-ghost {
+  background: transparent !important;
+  color: var(--text-mid) !important;
+  border-color: var(--border) !important;
+  transition: all 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--indigo) !important;
+  color: var(--indigo) !important;
+  background: var(--indigo-bg) !important;
+}
+.btn-outline {
+  color: var(--indigo) !important;
+  border-color: var(--indigo-border) !important;
+  transition: all 0.2s;
+}
+
+/* ── NAV TABS ── */
+.nav-tab {
+  color: var(--text-light) !important;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-tab:hover {
+  color: var(--indigo) !important;
+  background: var(--indigo-bg) !important;
+}
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light)) !important;
+  color: #fff !important;
+}
+body[data-theme="dark"] .nav-tab.active {
+  color: #fff !important;
+}
+
+/* ── FILTER BUTTONS ── */
+.filter-btn {
+  color: var(--muted) !important;
+  transition: all 0.2s;
+}
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light)) !important;
+  color: #fff !important;
+}
+body[data-theme="dark"] .filter-btn.active {
+  color: #fff !important;
+}
+
+/* ── POST ACTIONS ── */
+.post-action-btn {
+  color: var(--muted) !important;
+  border-color: var(--border) !important;
+  background: transparent !important;
+  transition: all 0.2s;
+}
+.post-action-btn:hover {
+  border-color: var(--indigo) !important;
+  color: var(--indigo) !important;
+  background: var(--indigo-bg) !important;
+}
+.post-action-btn.liked {
+  color: var(--coral) !important;
+  border-color: var(--red-border) !important;
+  background: var(--red-bg) !important;
+}
+
+/* ── SIDEBAR ITEMS ── */
+.sidebar-club-item,
+.trending-note,
+.trending-note-title,
+.peer-name {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  transition: color 0.2s, border-color 0.2s;
+}
+.peer-item {
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+.peer-avatar::after {
+  border-color: var(--surface) !important;
+}
+
+/* ── PROFILE STATS ── */
+.profile-stats {
+  background: var(--indigo-bg) !important;
+  border-color: var(--indigo-border) !important;
+  transition: background 0.3s ease;
+}
+.stat + .stat {
+  border-left-color: var(--indigo-border) !important;
+}
+.stat span {
+  color: var(--indigo) !important;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar-thumb {
+  background: var(--indigo-border) !important;
+}
+body[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #2E2858 !important;
+}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  transition: background 0.3s ease;
+}
+body[data-theme="dark"] .modal-overlay {
+  background: rgba(0,0,0,0.75) !important;
+}
+
+/* ── POST COMMENTS BORDER ── */
+.post-comments {
+  border-top-color: var(--border) !important;
+}
+
+/* ── NOTIFICATION DROPDOWN ── */
+#notif-dropdown {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  transition: background 0.3s ease;
+}
+
+/* ── STICKY FEED HEADER (compose + filter bar) ── */
+[style*="position:sticky"] {
+  background: var(--bg) !important;
+  transition: background 0.3s ease;
+}
+
+/* ── GLOBAL TRANSITION for smooth theme swap ── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+/* But don't slow down animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity:0; transform:translateY(20px) translateX(-50%); } to { opacity:1; transform:translateY(0) translateX(-50%); } }
+@keyframes slideUp2 { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+/* ── CLUB CARDS ── */
+.club-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+.club-card.joined {
+  background: var(--surface) !important;
+  border-color: var(--green-border) !important;
+}
+
+/* ── NOTE CARDS ── */
+.note-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── ANSWER & COMPLAINT CARDS ── */
+.answer-card,
+.complaint-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── PROFILE BANNER & HEADER ── */
+.profile-header-content {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── PROFILE TABS BAR ── */
+.profile-tabs {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+.profile-tab {
+  color: var(--muted) !important;
+}
+.profile-tab.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light)) !important;
+  color: #fff !important;
+}
+
+/* ── CLUB ICON WRAP ── */
+.club-icon-wrap {
+  background: var(--indigo-bg) !important;
+  border-color: var(--indigo-border) !important;
+}
+
+/* ── ADMIN REPLY BOX ── */
+.admin-reply {
+  background: var(--indigo-bg) !important;
+  border-left-color: var(--indigo) !important;
+}

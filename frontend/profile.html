@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile – CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/theme.css">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FDF8F2;
+  --white: #FFFCF8;
+  --border: #EDE8F5;
+  --text: #1A1628;
+  --text-mid: #4A4560;
+  --text-light: #8B87A8;
+  --muted: #8B87A8;
+  --light: #F5F0FF;
+  --indigo: #3D3A8C;
+  --indigo-light: #6C68C5;
+  --indigo-bg: #F0EFFE;
+  --indigo-border: #C5C2EE;
+  --peach: #FF8C69;
+  --peach-light: #FFB49A;
+  --coral: #FF6B6B;
+  --mint: #4ECDC4;
+  --gold: #F7B731;
+  --orange: #FF9F43;
+  --green: #2F9E44;
+  --green-bg: #EBFBEE;
+  --green-border: #8CE99A;
+  --amber: #E67700;
+  --amber-bg: #FFF3E0;
+  --amber-border: #FFD8A8;
+  --red: #FF6B6B;
+  --red-bg: #FFF0F0;
+  --red-border: #FFBBBB;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(61,58,140,0.07);
+  --shadow: 0 4px 20px rgba(61,58,140,0.10);
+  --shadow-lg: 0 12px 40px rgba(61,58,140,0.18);
+  --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before, body::after { content: ''; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+body::before { width: 600px; height: 600px; top: -180px; right: -180px; background: radial-gradient(circle, rgba(255,140,105,0.13), transparent 70%); }
+body::after  { width: 700px; height: 700px; bottom: -200px; left: -200px; background: radial-gradient(circle, rgba(61,58,140,0.10), transparent 70%); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #C5C2EE; border-radius: 4px; }
+
+@keyframes fadeUp  { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── INPUTS ── */
+.input { width: 100%; padding: 11px 15px; background: var(--white); border: 1.5px solid var(--border); border-radius: 11px; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; transition: var(--transition); margin-bottom: 11px; outline: none; display: block; }
+.input:focus { border-color: var(--indigo-light); background: var(--white); box-shadow: 0 0 0 3px rgba(108,104,197,0.12); }
+.input::placeholder { color: #C4BDE8; }
+textarea.input { resize: none; }
+
+/* ── BUTTONS ── */
+.btn-primary { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; border: none; border-radius: 11px; font-size: 15px; font-weight: 700; cursor: pointer; transition: var(--transition); font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 4px; box-shadow: 0 4px 14px rgba(61,58,140,0.30); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(61,58,140,0.40); }
+.btn { padding: 9px 17px; border-radius: 10px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none; display: inline-block; }
+.btn-sm { padding: 7px 13px; font-size: 12px; font-weight: 600; border-radius: 9px; border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none; display: inline-block; transition: var(--transition); }
+.btn-dark { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; box-shadow: 0 3px 10px rgba(61,58,140,0.25); }
+.btn-dark:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(61,58,140,0.4); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+.btn-outline { background: transparent; color: var(--indigo); border: 1.5px solid var(--indigo-border); }
+.btn-outline:hover { border-color: var(--indigo); background: var(--indigo-bg); }
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+  background: rgba(253,248,242,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 32px;
+  box-shadow: 0 1px 16px rgba(61,58,140,0.08);
+}
+.nav-logo { font-size: 18px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.nav-logo svg { color: var(--peach); }
+.nav-logo span { color: var(--peach); }
+.nav-tabs { display: flex; gap: 2px; }
+.nav-tab { padding: 7px 14px; border-radius: 8px; border: none; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-light); transition: var(--transition); font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.nav-tab:hover { color: var(--indigo); background: var(--indigo-bg); }
+.nav-tab.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; box-shadow: 0 3px 10px rgba(61,58,140,0.30); }
+.nav-tab svg { width: 14px; height: 14px; flex-shrink: 0; }
+.nav-user { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--text); }
+.nav-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--peach), var(--peach-light)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; box-shadow: 0 2px 8px rgba(255,140,105,0.4); }
+.bell-wrap { position: relative; cursor: pointer; display: flex; align-items: center; }
+.bell-wrap svg { color: var(--muted); width: 19px; height: 19px; }
+#notif-badge { display:none; position:absolute; top:-4px; right:-4px; background:var(--coral); color:#fff; border-radius:50%; width:17px; height:17px; font-size:10px; font-weight:700; align-items:center; justify-content:center; }
+
+/* ── PAGE ── */
+.page-main { max-width: 900px; margin: 0 auto; padding: 80px 32px 48px; position: relative; z-index: 1; }
+
+/* ── PROFILE BANNER ── */
+.profile-banner { animation: fadeUp 0.4s ease both; }
+.profile-banner-bg { height: 115px; background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-light) 60%, var(--peach-light) 100%); border-radius: 20px 20px 0 0; position: relative; }
+.profile-header-content { display: flex; align-items: flex-start; gap: 22px; padding: 0 28px 28px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--border); border-top: none; border-radius: 0 0 20px 20px; box-shadow: var(--shadow-sm); }
+.profile-avatar-xl { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, var(--peach), var(--peach-light)); color: #fff; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: -42px; border: 4px solid var(--white); flex-shrink: 0; box-shadow: 0 4px 16px rgba(255,140,105,0.40); }
+.profile-header-info { flex: 1; padding-top: 9px; min-width: 0; }
+.profile-full-name { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; }
+.profile-meta { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-top: 3px; }
+.profile-bio { font-size: 14px; color: var(--text-mid); font-family: 'DM Sans', sans-serif; margin-top: 7px; line-height: 1.5; }
+.profile-stats { display: flex; gap: 18px; margin: 16px 0 0; flex-wrap: wrap; }
+.stat { text-align: center; cursor: pointer; padding: 8px 12px; border-radius: 11px; transition: var(--transition); }
+.stat:hover { background: var(--indigo-bg); }
+.stat span { display: block; font-size: 18px; font-weight: 800; color: var(--indigo); }
+.stat label { font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+/* ── PROFILE TABS ── */
+.profile-tabs { display: flex; gap: 4px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 5px; margin: 20px 0 22px; width: fit-content; flex-wrap: wrap; box-shadow: var(--shadow-sm); animation: fadeUp 0.4s ease 0.1s both; }
+.profile-tab { padding: 9px 16px; border-radius: 9px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--muted); transition: var(--transition); font-family: 'Plus Jakarta Sans', sans-serif; display: inline-flex; align-items: center; gap: 6px; }
+.profile-tab svg { width: 14px; height: 14px; flex-shrink: 0; }
+.profile-tab.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; box-shadow: 0 3px 10px rgba(61,58,140,0.25); }
+.profile-tab-content { display: block; animation: fadeUp 0.3s ease both; }
+
+/* ── POST CARDS ── */
+.feed-post { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: var(--transition); }
+.feed-post::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--indigo) 0%,var(--peach) 100%); opacity:0; transition:opacity 0.2s; }
+.feed-post:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.feed-post:hover::after { opacity: 1; }
+.post-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.post-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--peach), var(--peach-light)); color: #fff; font-size: 17px; font-weight: 800; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(255,140,105,0.35); }
+.post-meta { flex: 1; }
+.post-author { font-size: 15px; font-weight: 700; display: block; }
+.post-time { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.post-body { font-size: 15px; line-height: 1.65; color: var(--text-mid); font-family: 'DM Sans', sans-serif; margin-bottom: 14px; }
+.post-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.post-action-btn { padding: 7px 14px; border-radius: 9px; border: 1.5px solid var(--border); font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--muted); transition: var(--transition); font-family: 'Plus Jakarta Sans', sans-serif; display: inline-flex; align-items: center; gap: 5px; }
+.post-action-btn svg { width: 13px; height: 13px; }
+.post-action-btn:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+.post-action-btn.liked { color: var(--coral); border-color: var(--red-border); background: var(--red-bg); }
+
+/* ── NOTES GRID ── */
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.note-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.note-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--indigo) 0%,var(--peach) 100%); opacity:0; transition:opacity 0.2s; }
+.note-card:hover { border-color: var(--indigo-border); transform: translateY(-2px); box-shadow: var(--shadow); }
+.note-card:hover::after { opacity:1; }
+.note-subject-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; background: var(--indigo-bg); color: var(--indigo); margin-bottom: 10px; border: 1px solid var(--indigo-border); text-transform: uppercase; letter-spacing: 0.05em; }
+.note-title { font-size: 17px; font-weight: 800; margin-bottom: 5px; letter-spacing: -0.02em; }
+.note-desc { font-size: 14px; color: var(--text-mid); font-family: 'DM Sans', sans-serif; margin-bottom: 14px; line-height: 1.55; }
+.note-footer { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.note-stat { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 4px; }
+.note-stat svg { width: 13px; height: 13px; }
+
+/* ── CLUBS GRID ── */
+.clubs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.club-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.club-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--green) 0%,var(--mint) 100%); opacity:0; transition:opacity 0.2s; }
+.club-card:hover { border-color: var(--indigo-border); transform: translateY(-2px); box-shadow: var(--shadow); }
+.club-card:hover::after { opacity:1; }
+.club-card.joined { border-color: var(--green-border); background: #FAFFFE; }
+.club-icon-wrap { width: 48px; height: 48px; border-radius: 13px; background: var(--indigo-bg); color: var(--indigo); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; border: 1px solid var(--indigo-border); }
+.club-icon-wrap svg { width: 22px; height: 22px; }
+.club-name { font-size: 17px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.02em; }
+.club-category { font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.club-desc { font-size: 14px; color: var(--text-mid); font-family: 'DM Sans', sans-serif; line-height: 1.5; margin-bottom: 14px; }
+.club-footer { display: flex; justify-content: space-between; align-items: center; }
+.club-members { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 5px; }
+.club-members svg { width: 13px; height: 13px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; }
+.badge-joined { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.badge-lead { background: linear-gradient(135deg, var(--gold), var(--orange)); color: #fff; box-shadow: 0 2px 6px rgba(247,183,49,0.35); }
+.badge svg { width: 11px; height: 11px; }
+
+/* ── ANSWER CARDS ── */
+.answer-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.answer-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--indigo) 0%,var(--peach) 100%); opacity:0; transition:opacity 0.2s; }
+.answer-card:hover::after { opacity:1; }
+.answer-header { display: flex; align-items: center; gap: 11px; margin-bottom: 11px; flex-wrap: wrap; }
+.answer-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.answer-question { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; flex: 1; font-style: italic; }
+.answer-time { font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.answer-body { font-size: 14px; color: var(--text-mid); font-family: 'DM Sans', sans-serif; line-height: 1.6; margin-bottom: 12px; }
+.answer-actions { display: flex; gap: 9px; }
+
+/* ── COMPLAINT CARDS ── */
+.complaint-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+.complaint-card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+.complaint-cat { font-size: 12px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 5px; }
+.complaint-cat svg { width: 12px; height: 12px; }
+.complaint-issue { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.complaint-desc-text { font-size: 14px; color: var(--muted); font-family: 'DM Sans', sans-serif; line-height: 1.5; margin-bottom: 10px; }
+.complaint-meta { font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.status-badge svg { width: 11px; height: 11px; }
+.status-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.status-reviewing { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+.status-resolved { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.admin-reply { background: var(--indigo-bg); border-left: 3px solid var(--indigo); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-top: 10px; font-size: 13px; font-family: 'DM Sans', sans-serif; }
+.admin-reply-label { font-size: 11px; font-weight: 700; color: var(--indigo); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 4px; }
+.admin-reply-label svg { width: 11px; height: 11px; }
+
+/* ── MODAL ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(26,22,40,0.50); backdrop-filter: blur(6px); z-index: 200; align-items: center; justify-content: center; padding: 28px; }
+.modal-overlay.open { display: flex; }
+.modal-box { background: var(--white); border-radius: 22px; width: 100%; max-width: 560px; max-height: 87vh; overflow-y: auto; position: relative; box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease; padding: 32px; border: 1px solid var(--border); }
+.modal-close { position: absolute; top: 16px; right: 16px; background: var(--indigo-bg); border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; color: var(--indigo); transition: var(--transition); line-height: 1; }
+.modal-close:hover { background: var(--indigo); color: #fff; }
+.modal-title { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 16px; color: var(--text); display: flex; align-items: center; gap: 9px; }
+.modal-title svg { color: var(--peach); width: 22px; height: 22px; }
+
+/* ── COMPLAINT MODAL STEPS ── */
+.complaint-step { display: none; }
+.complaint-step.active { display: block; animation: fadeUp 0.18s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.step-indicator { display: flex; align-items: center; gap: 0; margin-bottom: 20px; }
+.step-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; transition: all 0.2s; }
+.step-dot.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; }
+.step-dot.done { background: var(--green); color: #fff; }
+.step-line { flex: 1; height: 2px; background: var(--border); transition: background 0.2s; }
+.step-line.done { background: var(--green); }
+.step-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+.step-sub { font-size: 14px; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-bottom: 18px; }
+.category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.category-option { border: 1.5px solid var(--border); border-radius: 13px; padding: 16px 14px; cursor: pointer; transition: var(--transition); text-align: center; background: var(--white); }
+.category-option:hover { border-color: var(--indigo); background: var(--indigo-bg); transform: translateY(-1px); }
+.cat-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; background: var(--indigo-bg); color: var(--indigo); margin: 0 auto 10px; border: 1px solid var(--indigo-border); }
+.cat-icon svg { width: 22px; height: 22px; }
+.cat-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.cat-desc { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: 'DM Sans', sans-serif; }
+.issue-list { display: flex; flex-direction: column; gap: 8px; }
+.issue-option { border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 16px; cursor: pointer; transition: var(--transition); font-size: 14px; font-weight: 600; background: var(--white); display: flex; align-items: center; gap: 11px; }
+.issue-option:hover { border-color: var(--indigo); background: var(--indigo-bg); color: var(--indigo); transform: translateX(3px); }
+.issue-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--muted); border: 1px solid var(--border); }
+.issue-icon svg { width: 14px; height: 14px; }
+.selected-summary { background: var(--indigo-bg); border-radius: 11px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--indigo); font-family: 'DM Sans', sans-serif; border: 1px solid var(--indigo-border); display: flex; align-items: center; gap: 8px; }
+.selected-summary svg { width: 14px; height: 14px; flex-shrink: 0; }
+.quick-phrases { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.quick-phrase { padding: 5px 12px; border-radius: 20px; border: 1.5px solid var(--border); font-size: 12px; font-weight: 600; cursor: pointer; background: var(--white); color: var(--text); transition: var(--transition); font-family: 'DM Sans', sans-serif; }
+.quick-phrase:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+.quick-phrase.used { opacity: 0.35; pointer-events: none; }
+.desc-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; display: block; }
+.desc-box-wrapper textarea { width: 100%; min-height: 100px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 11px; font-size: 14px; font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--text); resize: none; outline: none; transition: var(--transition); line-height: 1.6; }
+.desc-box-wrapper textarea:focus { border-color: var(--indigo-light); background: var(--white); box-shadow: 0 0 0 3px rgba(108,104,197,0.12); }
+.desc-char-count { font-size: 12px; color: var(--muted); text-align: right; margin-top: 4px; font-family: 'DM Sans', sans-serif; }
+.back-btn { background: none; border: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; padding: 0; margin-bottom: 14px; display: flex; align-items: center; gap: 5px; transition: var(--transition); }
+.back-btn:hover { color: var(--text); }
+.complaint-success { text-align: center; padding: 20px 0; }
+.complaint-success-icon { width: 68px; height: 68px; border-radius: 50%; background: var(--green-bg); border: 2px solid var(--green-border); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--green); }
+.complaint-success-icon svg { width: 34px; height: 34px; }
+.complaint-id { display: inline-block; background: var(--indigo-bg); color: var(--indigo); font-size: 15px; font-weight: 700; padding: 6px 18px; border-radius: 20px; margin: 10px 0 16px; border: 1px solid var(--indigo-border); }
+
+/* ── TOAST ── */
+#toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; padding: 12px 28px; border-radius: 32px; font-size: 14px; font-weight: 600; z-index: 999; display: none; white-space: nowrap; box-shadow: 0 6px 20px rgba(61,58,140,0.4); font-family: 'Plus Jakarta Sans', sans-serif; }
+#toast.show { display: block; animation: slideUp 0.2s ease; }
+
+@media (max-width: 600px) { #navbar { padding: 0 16px; } .nav-tabs { display: none; } .page-main { padding: 80px 16px 40px; } .profile-tabs { width: 100%; } }
+/* ── DARK MODE OVERRIDES ── */
+body[data-theme="dark"] .club-card,
+body[data-theme="dark"] .club-card.joined,
+body[data-theme="dark"] .note-card,
+body[data-theme="dark"] .answer-card,
+body[data-theme="dark"] .complaint-card,
+body[data-theme="dark"] .feed-post,
+body[data-theme="dark"] .modal-box,
+body[data-theme="dark"] .profile-header-content,
+body[data-theme="dark"] .profile-tabs {
+  background: #161B26 !important;
+  border-color: #2A3349 !important;
+}
+
+body[data-theme="dark"] .club-name,
+body[data-theme="dark"] .club-desc,
+body[data-theme="dark"] .note-title,
+body[data-theme="dark"] .note-desc,
+body[data-theme="dark"] .answer-body,
+body[data-theme="dark"] .complaint-issue,
+body[data-theme="dark"] .complaint-desc-text,
+body[data-theme="dark"] .post-body,
+body[data-theme="dark"] .profile-full-name,
+body[data-theme="dark"] .profile-bio,
+body[data-theme="dark"] .profile-meta {
+  color: #EEF0F6 !important;
+}
+
+body[data-theme="dark"] .club-category,
+body[data-theme="dark"] .club-members,
+body[data-theme="dark"] .note-stat,
+body[data-theme="dark"] .answer-time,
+body[data-theme="dark"] .complaint-meta,
+body[data-theme="dark"] .post-time {
+  color: #5C6680 !important;
+}
+
+body[data-theme="dark"] .club-icon-wrap {
+  background: #1A1730 !important;
+  border-color: #2E2858 !important;
+}
+
+body[data-theme="dark"] .note-subject-badge {
+  background: #1A1730 !important;
+  border-color: #2E2858 !important;
+  color: #A89FFF !important;
+}
+
+body[data-theme="dark"] .admin-reply {
+  background: #1A1730 !important;
+  border-left-color: #7C6CFF !important;
+}
+
+body[data-theme="dark"] .selected-summary {
+  background: #1A1730 !important;
+  border-color: #2E2858 !important;
+  color: #A89FFF !important;
+}
+
+body[data-theme="dark"] .category-option,
+body[data-theme="dark"] .issue-option {
+  background: #161B26 !important;
+  border-color: #2A3349 !important;
+  color: #EEF0F6 !important;
+}
+
+body[data-theme="dark"] .category-option:hover,
+body[data-theme="dark"] .issue-option:hover {
+  background: #1A1730 !important;
+  border-color: #7C6CFF !important;
+  color: #A89FFF !important;
+}
+
+body[data-theme="dark"] .input,
+body[data-theme="dark"] select.input,
+body[data-theme="dark"] textarea {
+  background: #1E2535 !important;
+  border-color: #2A3349 !important;
+  color: #EEF0F6 !important;
+}
+
+body[data-theme="dark"] .profile-banner-bg {
+  background: linear-gradient(135deg, #1A1730 0%, #2E2858 60%, #3D3060 100%) !important;
+}
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      campus<span>connect</span>
+    </div>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Feed</a>
+      <a class="nav-tab" href="/notes-page/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Notes</a>
+      <a class="nav-tab" href="/help/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Peer Help</a>
+      <a class="nav-tab" href="/clubs-page/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clubs</a>
+      <a class="nav-tab" href="/students-page/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Suggestions</a>
+      <a class="nav-tab" href="/messages-page/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Messages</a>
+    </nav>
+    <div class="nav-user">
+      <div class="nav-avatar">{{ student.avatar }}</div>
+      <span>{{ student.name|truncatewords:1 }}</span>
+      <div class="bell-wrap" onclick="toggleNotifications()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="notif-badge"></span>
+      </div>
+      <div id="notif-dropdown" style="display:none;position:fixed;top:64px;right:16px;width:360px;background:var(--white);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);z-index:300;max-height:420px;overflow-y:auto;">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--border);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+          Notifications
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button onclick="markAllRead()" style="font-size:12px;color:var(--indigo);background:none;border:none;cursor:pointer;font-weight:600;">Mark all read</button>
+            <a href="/notifications-page/" style="font-size:12px;color:var(--muted);font-weight:600;text-decoration:none;">View all →</a>
+          </div>
+        </div>
+        <div id="notif-list" style="padding:8px 0;"></div>
+      </div>
+      <button
+  onclick="toggleTheme()"
+  class="theme-toggle"
+  aria-label="Toggle dark mode"
+  style="background:none;border:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:7px;"
+>
+  <span class="theme-icon-sun" style="font-size:14px;">☀️</span>
+  <span class="theme-icon-moon" style="font-size:14px;">🌙</span>
+  <div class="theme-toggle-track"></div>
+</button>
+      <a class="btn-sm btn-ghost" href="/logout/">Logout</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- ── PROFILE BANNER ── -->
+    <div class="profile-banner">
+      <div class="profile-banner-bg"></div>
+      <div class="profile-header-content">
+        <div class="profile-avatar-xl" id="profile-avatar"
+             onclick="document.getElementById('avatar-upload').click()"
+             title="Click to change photo"
+             style="cursor:pointer; position:relative; overflow:hidden;">
+          <span id="avatar-initials">{{ student.avatar }}</span>
+          <img id="avatar-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;inset:0;">
+          <div id="avatar-hover" style="position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </div>
+        <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+        <div class="profile-header-info">
+          <h1 class="profile-full-name" id="profile-name">{{ student.name }}</h1>
+          <div class="profile-meta" id="profile-submeta">{{ student.dept }} · {{ student.year }} · {{ student.email }}</div>
+          <div class="profile-bio" id="profile-bio-display">{{ student.bio }}</div>
+          <div class="profile-stats">
+            <div class="stat" onclick="openFollowModal('followers')">
+              <span id="stat-followers">{{ follower_count }}</span>
+              <label>Followers</label>
+            </div>
+            <div class="stat" onclick="openFollowModal('following')">
+              <span id="stat-following">{{ following_count }}</span>
+              <label>Following</label>
+            </div>
+            <div class="stat">
+              <span id="stat-notes">{{ note_count }}</span>
+              <label>Notes</label>
+            </div>
+            <div class="stat">
+              <span id="stat-answers">{{ answer_count }}</span>
+              <label>Answers</label>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;padding-top:12px;">
+          <button class="btn-sm btn-outline" style="display:inline-flex;align-items:center;gap:6px;" onclick="openEditModal()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Edit Profile
+          </button>
+          <button class="btn-sm btn-dark" style="display:inline-flex;align-items:center;gap:6px;" onclick="openComplaintModal()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Raise a Complaint
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE TABS ── -->
+    <div class="profile-tabs">
+      <button class="profile-tab active" onclick="switchTab('posts',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Posts
+      </button>
+      <button class="profile-tab" onclick="switchTab('notes',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Notes
+      </button>
+      <button class="profile-tab" onclick="switchTab('clubs',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clubs
+      </button>
+      <button class="profile-tab" onclick="switchTab('answers',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Answers
+      </button>
+      <button class="profile-tab" onclick="switchTab('complaints',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        My Complaints
+      </button>
+    </div>
+
+    <!-- ── POSTS TAB ── -->
+    <div id="tab-posts" class="profile-tab-content">
+      <div class="feed-post">
+        <div class="post-header">
+          <div class="post-avatar">{{ student.avatar }}</div>
+          <div class="post-meta">
+            <span class="post-author">{{ student.name }}</span>
+            <span class="post-time">3d ago</span>
+          </div>
+        </div>
+        <div class="post-body">Just pushed my first open-source project! A CLI tool for tracking assignments. Check it out.</div>
+        <div class="post-actions">
+          <button class="post-action-btn liked">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            5 Likes
+          </button>
+          <button class="post-action-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            2 Comments
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOTES TAB ── -->
+    <div id="tab-notes" class="profile-tab-content" style="display:none">
+      <div class="notes-grid">
+        <div class="note-card">
+          <div class="note-subject-badge">Web Dev</div>
+          <div class="note-title">React Hooks Deep Dive</div>
+          <div class="note-desc">useState, useEffect, useContext with real project examples.</div>
+          <div class="note-footer">
+            <span class="note-stat">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color:var(--coral)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              2 Likes
+            </span>
+            <span class="note-stat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              15 Downloads
+            </span>
+            <button class="btn-sm btn-outline" onclick="showToast('Edit coming soon!')">Edit</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-sm btn-outline" style="margin-top:1rem;display:inline-flex;align-items:center;gap:6px;" onclick="window.location.href='/notes-page/'">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Upload New Notes
+      </button>
+    </div>
+
+    <!-- ── CLUBS TAB ── -->
+    <div id="tab-clubs" class="profile-tab-content" style="display:none">
+      <div class="clubs-grid">
+        <div class="club-card joined" onclick="window.location.href='/clubs-page/'">
+          <div class="club-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="club-name">CodeCraft</div>
+          <div class="club-category">Technical</div>
+          <div class="club-desc">The go-to hub for coders — hackathons, DSA sessions, open source.</div>
+          <div class="club-footer">
+            <span class="club-members">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              3 members
+            </span>
+            <span class="badge badge-lead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Lead
+            </span>
+          </div>
+        </div>
+        <div class="club-card joined" onclick="window.location.href='/clubs-page/'">
+          <div class="club-icon-wrap" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="club-name">Debate Union</div>
+          <div class="club-category">Literary</div>
+          <div class="club-desc">Sharp arguments, sharper minds. Monthly tournaments + MUN prep.</div>
+          <div class="club-footer">
+            <span class="club-members">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              2 members
+            </span>
+            <span class="badge badge-joined">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Joined
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ANSWERS TAB ── -->
+    <div id="tab-answers" class="profile-tab-content" style="display:none">
+      <div class="answer-card">
+        <div class="answer-header">
+          <span class="answer-avatar">{{ student.avatar }}</span>
+          <span class="answer-question">"Best way to prep for placement aptitude?"</span>
+          <span class="answer-time">2d ago</span>
+        </div>
+        <div class="answer-body">Quantitative: number system, percentages, time-speed-distance. Logical: syllogisms, blood relations. IndiaBix daily practice = game changer.</div>
+        <div class="answer-actions">
+          <button class="post-action-btn liked">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+            1 Upvote
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COMPLAINTS TAB ── -->
+    <div id="tab-complaints" class="profile-tab-content" style="display:none">
+      <div id="complaints-area"></div>
+      <p id="no-complaints-msg" style="color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;">No complaints raised yet. Click <strong>Raise a Complaint</strong> to submit one.</p>
+    </div>
+
+  </main>
+
+  <!-- ── EDIT MODAL ── -->
+  <div id="edit-modal" class="modal-overlay" style="display:none" onclick="closeEditModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeEditModal()">×</button>
+      <h2 class="modal-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Profile
+      </h2>
+      <input class="input" id="edit-name" type="text" placeholder="Full name" value="{{ student.name }}"/>
+      <input class="input" id="edit-bio" type="text" placeholder="Short bio" value="{{ student.bio }}"/>
+      <select class="input" id="edit-dept">
+        <option {% if student.dept == "CSE" %}selected{% endif %}>CSE</option>
+        <option {% if student.dept == "ECE" %}selected{% endif %}>ECE</option>
+        <option {% if student.dept == "IT" %}selected{% endif %}>IT</option>
+        <option {% if student.dept == "MECH" %}selected{% endif %}>MECH</option>
+        <option {% if student.dept == "EEE" %}selected{% endif %}>EEE</option>
+        <option {% if student.dept == "CIVIL" %}selected{% endif %}>CIVIL</option>
+      </select>
+      <select class="input" id="edit-year">
+        <option {% if student.year == "1st Year" %}selected{% endif %}>1st Year</option>
+        <option {% if student.year == "2nd Year" %}selected{% endif %}>2nd Year</option>
+        <option {% if student.year == "3rd Year" %}selected{% endif %}>3rd Year</option>
+        <option {% if student.year == "4th Year" %}selected{% endif %}>4th Year</option>
+      </select>
+      <button class="btn-primary" onclick="saveProfile()">Save Changes →</button>
+    </div>
+  </div>
+
+  <!-- ── COMPLAINT MODAL ── -->
+  <div id="complaint-modal" class="modal-overlay" style="display:none" onclick="closeComplaintModal()">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width:500px">
+      <button class="modal-close" onclick="closeComplaintModal()">×</button>
+      <div class="step-indicator" id="step-indicator">
+        <div class="step-dot active" id="dot-1">1</div>
+        <div class="step-line" id="line-1"></div>
+        <div class="step-dot" id="dot-2">2</div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step-dot" id="dot-3">3</div>
+      </div>
+      <!-- Step 1 -->
+      <div class="complaint-step active" id="cstep-1">
+        <div class="step-title">What is your complaint about?</div>
+        <div class="step-sub">Select a category to continue.</div>
+        <div class="category-grid">
+          <div class="category-option" onclick="selectCategory('academic')"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="cat-name">Academic</div><div class="cat-desc">Grades, attendance, exams</div></div>
+          <div class="category-option" onclick="selectCategory('infrastructure')"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div class="cat-name">Infrastructure</div><div class="cat-desc">Labs, WiFi, canteen, hostel</div></div>
+          <div class="category-option" onclick="selectCategory('administrative')"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="cat-name">Administrative</div><div class="cat-desc">Fees, certificates, library</div></div>
+          <div class="category-option" onclick="selectCategory('misconduct')"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="cat-name">Misconduct</div><div class="cat-desc">Ragging, unfair treatment</div></div>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="complaint-step" id="cstep-2">
+        <button class="back-btn" onclick="goStep(1)">← Back</button>
+        <div class="step-title" id="step2-title">Select the specific issue</div>
+        <div class="step-sub">Click an issue to continue.</div>
+        <div class="issue-list" id="issue-list"></div>
+      </div>
+      <!-- Step 3 -->
+      <div class="complaint-step" id="cstep-3">
+        <button class="back-btn" onclick="goStep(2)">← Back</button>
+        <div class="step-title">Describe your complaint</div>
+        <div class="step-sub">Add details so admin can act quickly.</div>
+        <div class="selected-summary" id="selected-summary"></div>
+        <span class="desc-label">Quick phrases — click to insert</span>
+        <div class="quick-phrases" id="quick-phrases"></div>
+        <div class="desc-box-wrapper">
+          <textarea id="complaint-desc" placeholder="Describe your issue clearly…" oninput="updateCharCount()"></textarea>
+          <div class="desc-char-count"><span id="char-count">0</span> / 500 characters</div>
+        </div>
+        <button class="btn-primary" style="margin-top:14px" onclick="submitComplaint()">Submit Complaint →</button>
+      </div>
+      <!-- Step 4 success -->
+      <div class="complaint-step" id="cstep-4">
+        <div class="complaint-success">
+          <div class="complaint-success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h2 class="modal-title" style="justify-content:center;margin-bottom:8px;">Complaint Submitted!</h2>
+          <p style="color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;">Your complaint has been sent to the admin.</p>
+          <div class="complaint-id" id="complaint-ref">#CC-001</div>
+          <p style="font-size:13px;color:var(--muted);font-family:'DM Sans',sans-serif;">Track the status in the <strong>My Complaints</strong> tab.</p>
+          <button class="btn-sm btn-dark" style="margin-top:20px;width:100%" onclick="closeComplaintModal()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOLLOW MODAL ── -->
+  <div id="follow-modal" class="modal-overlay" style="display:none" onclick="closeFollowModal()">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width:420px;padding:28px">
+      <button class="modal-close" onclick="closeFollowModal()">×</button>
+      <h2 class="modal-title" id="follow-modal-title">Followers</h2>
+      <div id="follow-modal-list" style="margin-top:16px;max-height:400px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div id="student-data"
+    data-id="{{ student_id }}"
+    data-name="{{ student.name }}"
+    data-avatar="{{ student.avatar }}"
+    data-dept="{{ student.dept }}"
+    data-year="{{ student.year }}"
+    data-email="{{ student.email }}"
+    style="display:none">
+  </div>
+  <div id="toast"></div>
+
+  <script>
+  const _s = document.getElementById('student-data').dataset;
+  const STUDENT_ID = parseInt(_s.id);
+  const STUDENT_EMAIL = _s.email;
+
+  async function loadProfileData() {
+    try {
+      const res = await fetch(`/students/${STUDENT_ID}/`);
+      const s = await res.json();
+      document.getElementById('stat-followers').textContent = s.followers;
+      document.getElementById('stat-following').textContent = s.following;
+      const noteRes = await fetch(`/notes/?current_id=${STUDENT_ID}`);
+      const noteData = await noteRes.json();
+      const myNotes = noteData.notes.filter(n => n.by_id === STUDENT_ID);
+      document.getElementById('stat-notes').textContent = myNotes.length;
+      renderNotes(myNotes);
+      const clubRes = await fetch(`/clubs/?student_id=${STUDENT_ID}`);
+      const clubData = await clubRes.json();
+      const myClubs = clubData.clubs.filter(c => c.joined);
+      renderClubs(myClubs);
+      const qRes = await fetch(`/questions/`);
+      const qData = await qRes.json();
+      let ansCount = 0;
+      qData.questions.forEach(q => { q.answers.forEach(a => { if (a.user.id === STUDENT_ID) ansCount++; }); });
+      document.getElementById('stat-answers').textContent = ansCount;
+    } catch(e) { console.error('loadProfileData failed:', e); }
+  }
+
+  function renderNotes(notes) {
+    const el = document.getElementById('tab-notes');
+    if (!notes.length) { el.innerHTML = `<p style="color:var(--muted);font-family:'DM Sans',sans-serif;margin-bottom:1rem;">No notes uploaded yet.</p><button class="btn-sm btn-outline" style="display:inline-flex;align-items:center;gap:6px;" onclick="window.location.href='/notes-page/'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Upload Notes</button>`; return; }
+    el.innerHTML = `<div class="notes-grid">${notes.map(n => `<div class="note-card"><div class="note-subject-badge">${n.subject}</div><div class="note-title">${n.subject} – ${n.code}</div><div class="note-desc">${n.desc || 'No description.'}</div><div class="note-footer"><span class="note-stat"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color:var(--coral);width:13px;height:13px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${n.likes} Likes</span>${n.file_url ? `<a class="btn-sm btn-outline" href="${n.file_url}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</a>` : ''}</div></div>`).join('')}</div><button class="btn-sm btn-outline" style="margin-top:1rem;display:inline-flex;align-items:center;gap:6px;" onclick="window.location.href='/notes-page/'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Upload New Notes</button>`;
+  }
+
+  function renderClubs(clubs) {
+    const el = document.getElementById('tab-clubs');
+    if (!clubs.length) { el.innerHTML = `<p style="color:var(--muted);font-family:'DM Sans',sans-serif;">You haven't joined any clubs yet. <a href="/clubs-page/" style="color:var(--indigo)">Browse clubs →</a></p>`; return; }
+    el.innerHTML = `<div class="clubs-grid">${clubs.map(c => `<div class="club-card joined" onclick="window.location.href='/clubs-page/'"><div class="club-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="club-name">${c.name}</div><div class="club-category">${c.type || ''}</div><div class="club-desc">${c.desc || ''}</div><div class="club-footer"><span class="club-members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>${c.members ? c.members.length : 0} members</span><span class="badge badge-joined"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Joined</span></div></div>`).join('')}</div>`;
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.profile-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.profile-tab-content').forEach(el => el.style.display = 'none');
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).style.display = '';
+  }
+
+  function openEditModal() { document.getElementById('edit-modal').style.display = 'flex'; }
+  function closeEditModal() { document.getElementById('edit-modal').style.display = 'none'; }
+async function saveProfile() {
+  const name = document.getElementById('edit-name').value.trim();
+  const bio  = document.getElementById('edit-bio').value.trim();
+  const dept = document.getElementById('edit-dept').value;
+  const year = document.getElementById('edit-year').value;
+
+  if (!name) return showToast('Name cannot be empty!');
+
+  try {
+    const res = await fetch(`/students/${STUDENT_ID}/update/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, bio, dept, year })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      // Update the DOM with saved values
+      document.getElementById('profile-name').textContent = name;
+      document.getElementById('profile-bio-display').textContent = bio;
+      document.getElementById('profile-submeta').textContent = `${dept} · ${year} · ${STUDENT_EMAIL}`;
+      document.getElementById('avatar-initials').textContent = name[0].toUpperCase();
+      document.querySelector('.nav-avatar').textContent = name[0].toUpperCase();
+      closeEditModal();
+      showToast('Profile updated!');
+    } else {
+      showToast('Failed to save. Try again.');
+    }
+  } catch (e) {
+    showToast('Failed to save. Try again.');
+  }
+}
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  loadProfileData();
+
+  async function loadNotifications() {
+    try {
+      const res = await fetch(`/notifications/?student_id=${STUDENT_ID}`);
+      const data = await res.json();
+      const badge = document.getElementById('notif-badge');
+      if (data.unread > 0) { badge.textContent = data.unread; badge.style.display = 'flex'; } else { badge.style.display = 'none'; }
+      const list = document.getElementById('notif-list');
+      if (!data.notifications.length) { list.innerHTML = '<p style="text-align:center;color:var(--muted);padding:22px;font-family:\'DM Sans\',sans-serif;font-size:14px;">No notifications yet.</p>'; return; }
+      list.innerHTML = data.notifications.map(n => `<a href="${n.link}" style="display:flex;gap:11px;align-items:flex-start;padding:14px 18px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--border);background:${n.is_read ? 'transparent' : 'var(--indigo-bg)'};">
+        <span style="font-size:18px;flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">${n.type==='note'?'📄':n.type==='club_post'?'👥':n.type==='message'?'✉️':'👤'}</span>
+        <div style="min-width:0;flex:1;"><div style="font-size:13.5px;font-weight:600;word-wrap:break-word;white-space:normal;line-height:1.4;color:var(--text);">${n.message}</div><div style="font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif;margin-top:3px;">${n.time}</div></div></a>`).join('');
+    } catch(e) { console.error(e); }
+  }
+  function toggleNotifications() { const d=document.getElementById('notif-dropdown'); d.style.display=d.style.display==='none'?'block':'none'; if(d.style.display==='block') loadNotifications(); }
+  async function markAllRead() { await fetch('/notifications/read/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student_id:STUDENT_ID})}); document.getElementById('notif-badge').style.display='none'; loadNotifications(); }
+  loadNotifications(); setInterval(loadNotifications,30000);
+  document.addEventListener('click',e=>{ const d=document.getElementById('notif-dropdown'); if(!d)return; if(!d.contains(e.target)&&!e.target.closest('.bell-wrap'))d.style.display='none'; });
+
+  // Complaint modal — all the same logic, just reusing the HTML structure
+  const issues = {
+    academic:[{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,text:'Attendance marked incorrectly'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,text:'Unfair marks / grading issue'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,text:'Faculty not covering syllabus'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,text:'Exam timetable clash'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,text:'Internal marks not updated'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,text:'Result / grade not published'}],
+    infrastructure:[{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,text:'Lab equipment not working'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,text:'WiFi / internet issues'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/></svg>`,text:'Canteen food quality / hygiene'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,text:'Hostel maintenance issue'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,text:'Washroom / sanitation problem'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,text:'Power / electricity issue in classroom'}],
+    administrative:[{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,text:'Fee receipt not generated'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>`,text:'Certificate / document delay'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,text:'Library book not available'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,text:'Bus route / timing issue'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,text:'ID card issue'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,text:'Scholarship not processed'}],
+    misconduct:[{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,text:'Ragging complaint'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,text:'Unfair treatment by staff'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`,text:'Peer misconduct / bullying'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/></svg>`,text:'Discrimination complaint'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,text:'Sexual harassment complaint'},{svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`,text:'Other misconduct'}]
+  };
+  const quickPhrases={academic:['This happened on [date]','Faculty involved is [name]','I was present but marked absent','Subject code is [code]','My roll number is [no]'],infrastructure:['Located at [building/room]','Happening since [date]','Affects multiple students','Previously reported but unfixed','Needs urgent attention'],administrative:['I submitted the request on [date]','My roll number is [no]','Document required is [name]','Reference number is [ref]','Deadline is [date]'],misconduct:['This happened on [date]','Witnesses were present','This has happened multiple times','I have evidence','I wish to remain anonymous']};
+  const catLabels={academic:'Academic',infrastructure:'Infrastructure',administrative:'Administrative',misconduct:'Misconduct'};
+  const catSummarySVG={academic:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,infrastructure:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,administrative:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,misconduct:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`};
+  let selCat=null,selIssue=null;
+  function goStep(n){document.querySelectorAll('.complaint-step').forEach(s=>s.classList.remove('active'));document.getElementById('cstep-'+n).classList.add('active');for(let i=1;i<=3;i++){const dot=document.getElementById('dot-'+i);dot.classList.remove('active','done');if(i<n)dot.classList.add('done');else if(i===n)dot.classList.add('active');if(i<3)document.getElementById('line-'+i).classList.toggle('done',i<n);}document.getElementById('step-indicator').style.display=n===4?'none':'flex';}
+  function selectCategory(cat){selCat=cat;selIssue=null;document.getElementById('step2-title').textContent=catLabels[cat]+' — Select Issue';document.getElementById('issue-list').innerHTML=issues[cat].map((iss,i)=>`<div class="issue-option" onclick="selectIssue(${i})"><span class="issue-icon">${iss.svg}</span>${iss.text}</div>`).join('');goStep(2);}
+  function selectIssue(idx){selIssue=issues[selCat][idx].text;document.getElementById('selected-summary').innerHTML=catSummarySVG[selCat]+`&nbsp;${catLabels[selCat]} → ${selIssue}`;document.getElementById('quick-phrases').innerHTML=(quickPhrases[selCat]||[]).map(p=>`<span class="quick-phrase" onclick="addPhrase(this,'${p}')">${p}</span>`).join('');document.getElementById('complaint-desc').value='';updateCharCount();goStep(3);setTimeout(()=>document.getElementById('complaint-desc').focus(),200);}
+  function addPhrase(el,phrase){const ta=document.getElementById('complaint-desc');ta.value=ta.value?ta.value+' '+phrase:phrase;el.classList.add('used');updateCharCount();ta.focus();}
+  function updateCharCount(){document.getElementById('char-count').textContent=document.getElementById('complaint-desc').value.length;}
+  async function submitComplaint(){const desc=document.getElementById('complaint-desc').value.trim();if(!desc)return showToast('Please describe your complaint!');if(desc.length<20)return showToast('Please add more detail (min 20 characters).');try{const res=await fetch('/complaints/create/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student_id:STUDENT_ID,category:selCat,issue:selIssue,description:desc})});const data=await res.json();if(data.success){document.getElementById('complaint-ref').textContent=data.ref;goStep(4);loadMyComplaints();}else showToast('Failed to submit. Try again!');}catch(e){showToast('Failed to submit. Try again!');}}
+  function openComplaintModal(){selCat=null;selIssue=null;document.getElementById('step-indicator').style.display='flex';goStep(1);document.getElementById('complaint-modal').style.display='flex';}
+  function closeComplaintModal(){document.getElementById('complaint-modal').style.display='none';}
+
+  const complaintCatIcons={academic:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,infrastructure:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,administrative:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,misconduct:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`};
+  const complaintCatLabels={academic:'Academic',infrastructure:'Infrastructure',administrative:'Administrative',misconduct:'Misconduct'};
+  async function loadMyComplaints(){try{const res=await fetch(`/complaints/?student_id=${STUDENT_ID}`);const data=await res.json();const area=document.getElementById('complaints-area');const msg=document.getElementById('no-complaints-msg');if(!data.complaints||!data.complaints.length){if(msg)msg.style.display='';area.innerHTML='';return;}if(msg)msg.style.display='none';area.innerHTML=data.complaints.map(c=>`<div class="complaint-card"><div class="complaint-card-header"><div><div class="complaint-cat">${complaintCatIcons[c.category]||''} ${complaintCatLabels[c.category]||c.category}</div><div class="complaint-issue">${c.issue}</div></div><span class="status-badge status-${c.status}">${c.status==='pending'?'⏳ Pending':c.status==='reviewing'?'🔍 In Review':'✅ Resolved'}</span></div><div class="complaint-desc-text">${c.description}</div><div class="complaint-meta">Submitted on ${c.date} · #CC-${String(c.id).padStart(3,'0')}</div>${c.admin_reply?`<div class="admin-reply"><div class="admin-reply-label">Admin Reply</div>${c.admin_reply}</div>`:''}</div>`).join('');}catch(e){console.error(e);}}
+  loadMyComplaints();
+
+  async function openFollowModal(type){document.getElementById('follow-modal-title').textContent=type==='followers'?'Followers':'Following';document.getElementById('follow-modal-list').innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;font-family:\'DM Sans\',sans-serif;">Loading...</p>';document.getElementById('follow-modal').style.display='flex';try{const fRes=await fetch(`/students/${STUDENT_ID}/${type}/`);const fData=await fRes.json();renderFollowList(fData.students||[],type);}catch(e){document.getElementById('follow-modal-list').innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;font-family:\'DM Sans\',sans-serif;">Could not load.</p>';}}
+  function renderFollowList(list,type){const el=document.getElementById('follow-modal-list');if(!list.length){el.innerHTML=`<p style="color:var(--muted);text-align:center;padding:28px;font-family:'DM Sans',sans-serif;">No ${type} yet.</p>`;return;}el.innerHTML=list.map(s=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--peach-light));color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${s.avatar}</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:700;">${s.name}</div><div style="font-size:13px;color:var(--muted);font-family:'DM Sans',sans-serif;">${s.dept} · ${s.year}</div></div><button onclick="toggleFollowFromModal(${s.id},this)" style="padding:7px 14px;border-radius:9px;border:1.5px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;background:${s.is_following?'var(--indigo-bg)':'transparent'};color:${s.is_following?'var(--indigo)':'var(--muted)'};font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;" data-following="${s.is_following}">${s.is_following?'Following':'Follow'}</button></div>`).join('');}
+  async function toggleFollowFromModal(targetId,btn){try{const res=await fetch(`/students/${targetId}/follow/`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({follower_id:STUDENT_ID})});const data=await res.json();const isNow=data.following;btn.dataset.following=isNow;btn.textContent=isNow?'Following':'Follow';btn.style.background=isNow?'var(--indigo-bg)':'transparent';btn.style.color=isNow?'var(--indigo)':'var(--muted)';const fData=await(await fetch(`/students/${STUDENT_ID}/`)).json();document.getElementById('stat-followers').textContent=fData.followers;document.getElementById('stat-following').textContent=fData.following;}catch(e){showToast('Action failed');}}
+  function closeFollowModal(){document.getElementById('follow-modal').style.display='none';}
+
+  const path=window.location.pathname;
+  document.querySelectorAll('.nav-tab').forEach(tab=>{const href=tab.getAttribute('href');if(href&&path.startsWith(href)&&href!=='/')tab.classList.add('active');});
+
+  const avatarEl=document.getElementById('profile-avatar');
+  const hoverEl=document.getElementById('avatar-hover');
+  avatarEl.addEventListener('mouseenter',()=>hoverEl.style.display='flex');
+  avatarEl.addEventListener('mouseleave',()=>hoverEl.style.display='none');
+  function handleAvatarUpload(e){const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)return showToast('Image must be under 5MB');const reader=new FileReader();reader.onload=function(ev){const img=document.getElementById('avatar-img');const inits=document.getElementById('avatar-initials');img.src=ev.target.result;img.style.display='block';inits.style.display='none';document.querySelector('.nav-avatar').style.backgroundImage=`url(${ev.target.result})`;document.querySelector('.nav-avatar').style.backgroundSize='cover';document.querySelector('.nav-avatar').textContent='';showToast('Profile photo updated!');};reader.readAsDataURL(file);}
+  </script>
+  <script>window.__CC_AVATAR__ = "{{ student.avatar }}";</script>
+  <script src="/static/chatbot.js?v=2"></script>
+  <script src="/static/theme.js"></script>
+</body>
+</html>
